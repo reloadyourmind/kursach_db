@@ -1,0 +1,40 @@
+{% extends 'layouts/auth.html.twig' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card-grid">
+    <section class="app-section">
+        <h2 class="admin-section-title">Кто может войти?</h2>
+        <ul class="home-cta-list">
+            <li><strong>Администратор</strong> — полный доступ к системе</li>
+            <li><strong>Менеджер фонда</strong> — проекты и пожертвования</li>
+            <li><strong>Волонтёр</strong> — личный кабинет и назначения</li>
+            <li><strong>Донор</strong> — история пожертвований</li>
+        </ul>
+        <a href="{{ path('app_register_volunteer') }}" class="ant-btn ant-btn-default">Стать волонтёром</a>
+    </section>
+
+    <div class="auth-card">
+        <h1 class="dashboard-page-title">Вход</h1>
+        <p class="dashboard-page-subtitle">Email или логин и пароль</p>
+
+        {% if error %}
+            <div class="ant-alert ant-alert-error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+
+        <form method="post">
+            <div class="admin-form-item">
+                <label for="username">Email или логин</label>
+                <input type="text" id="username" name="_username" value="{{ last_username }}" autocomplete="username" required autofocus placeholder="admin@charity.of.by или admin">
+            </div>
+            <div class="admin-form-item">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="_password" required>
+            </div>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button class="ant-btn ant-btn-primary" type="submit" style="width: 100%; margin-top: 8px;">Войти</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

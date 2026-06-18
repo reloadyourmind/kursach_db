@@ -1,0 +1,53 @@
+{% extends 'layouts/admin.html.twig' %}
+
+{% block title %}Журнал аудита{% endblock %}
+
+{% block admin_page %}
+    {% include 'components/admin/page_header.html.twig' with {
+        title: 'Журнал аудита',
+        subtitle: 'Всего записей: ' ~ total,
+    } %}
+
+    <section class="admin-section">
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Дата</th>
+                        <th>Пользователь</th>
+                        <th>Действие</th>
+                        <th>Таблица</th>
+                        <th>Запись</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                        <tr>
+                            <td>{{ log.id }}</td>
+                            <td>{{ log.createdAt|date('d.m.Y H:i') }}</td>
+                            <td>{{ log.user ? log.user.email : '—' }}</td>
+                            <td><span class="ant-tag">{{ log.action }}</span></td>
+                            <td>{{ log.tableName }}</td>
+                            <td>{{ log.recordId|default('—') }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="6" class="ant-empty">Записей нет.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if totalPages > 1 %}
+            <nav class="admin-pagination" aria-label="Пагинация">
+                {% for p in 1..totalPages %}
+                    {% if p == page %}
+                        <span class="is-active">{{ p }}</span>
+                    {% else %}
+                        <a href="{{ path('app_admin_audit_logs', {page: p}) }}">{{ p }}</a>
+                    {% endif %}
+                {% endfor %}
+            </nav>
+        {% endif %}
+    </section>
+{% endblock %}

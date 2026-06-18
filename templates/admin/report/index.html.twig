@@ -1,0 +1,68 @@
+{% extends 'layouts/admin.html.twig' %}
+
+{% block title %}Отчёт за {{ month }}/{{ year }}{% endblock %}
+
+{% block admin_page %}
+    {% include 'components/admin/page_header.html.twig' with {
+        title: 'Месячный отчёт',
+        subtitle: 'Период: ' ~ '%02d'|format(month) ~ '.' ~ year,
+        actions_html: '
+            <button type="button" class="ant-btn ant-btn-default no-print" data-print>Печать</button>
+            <a href="' ~ path('app_report_export_excel', {year: year, month: month}) ~ '" class="ant-btn ant-btn-default no-print">Excel</a>
+            <a href="' ~ path('app_report_export_word', {year: year, month: month}) ~ '" class="ant-btn ant-btn-primary no-print">Word</a>
+        ',
+    } %}
+
+    <section class="admin-section no-print">
+        <form method="get" class="admin-form-row">
+            <div class="admin-form-item">
+                <label for="report-year">Год</label>
+                <input id="report-year" type="number" name="year" value="{{ year }}" min="2020" max="2030">
+            </div>
+            <div class="admin-form-item">
+                <label for="report-month">Месяц</label>
+                <input id="report-month" type="number" name="month" value="{{ month }}" min="1" max="12">
+            </div>
+            <button type="submit" class="ant-btn ant-btn-primary">Показать</button>
+        </form>
+    </section>
+
+    <div id="report-content">
+        <div class="admin-stats-inline">
+            <div class="admin-stat-card">
+                <div class="admin-stat-card-label">Всего пожертвований</div>
+                <div class="admin-stat-card-value">{{ summary.total_donations|number_format(2, '.', ' ') }} BYN</div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-card-label">Всего помощи</div>
+                <div class="admin-stat-card-value">{{ summary.total_assistance|number_format(2, '.', ' ') }} BYN</div>
+            </div>
+        </div>
+
+        <section class="admin-section">
+            <h2 class="admin-section-title">Детализация по фондам</h2>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Фонд</th>
+                            <th class="text-end">Пожертвования</th>
+                            <th class="text-end">Помощь</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in summary.rows %}
+                            <tr>
+                                <td>{{ row.charity_name }}</td>
+                                <td class="text-end">{{ row.total_donations|number_format(2, '.', ' ') }}</td>
+                                <td class="text-end">{{ row.total_assistance|number_format(2, '.', ' ') }}</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="3" class="ant-empty">Нет данных за выбранный период.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+{% endblock %}

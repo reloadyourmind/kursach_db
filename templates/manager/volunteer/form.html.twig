@@ -1,0 +1,17 @@
+{% extends 'layouts/manager.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block manager_page %}
+    {% include 'components/admin/page_header.html.twig' with { title: title } %}
+
+    <section class="app-section" style="max-width: 640px;">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <div class="admin-page-actions" style="margin-top: 20px;">
+                <button type="submit" class="ant-btn ant-btn-primary">Сохранить</button>
+                <a href="{{ path('app_manager_volunteers') }}" class="ant-btn ant-btn-default">Отмена</a>
+            </div>
+        {{ form_end(form) }}
+    </section>
+{% endblock %}

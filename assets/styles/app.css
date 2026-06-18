@@ -1,0 +1,20 @@
+:root {
+    --charity-primary: var(--ant-color-primary, #2563eb);
+}
+
+body {
+    margin: 0;
+}
+
+@media print {
+    .ant-layout-header,
+    .ant-layout-footer,
+    nav, footer, .btn, .alert, .navbar, .print-hide, .no-print, .ant-btn {
+        display: none !important;
+    }
+
+    .container,
+    .ant-layout-content-inner {
+        max-width: 100% !important;
+    }
+}

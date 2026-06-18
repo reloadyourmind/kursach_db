@@ -1,0 +1,61 @@
+# Production overlay: собственный Traefik с Let's Encrypt.
+# Запуск: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Требования: DNS charity.of.by и db.charity.of.by → IP сервера, порты 80/443 свободны.
+
+services:
+  traefik:
+    image: traefik:v3.3
+    command:
+      - --configFile=/etc/traefik/traefik.yml
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./infrastructure/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./infrastructure/traefik/letsencrypt:/letsencrypt
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:-admin@charity.of.by}
+    networks:
+      - charity_net
+      - traefik_public
+    restart: unless-stopped
+
+  nginx:
+    ports: !reset []
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik_public
+      - traefik.http.routers.charity-app.rule=Host(`charity.of.by`)
+      - traefik.http.routers.charity-app.entrypoints=websecure
+      - traefik.http.routers.charity-app.tls=true
+      - traefik.http.routers.charity-app.tls.certresolver=letsencrypt
+      - traefik.http.routers.charity-app.service=charity-app
+      - traefik.http.services.charity-app.loadbalancer.server.port=80
+    networks:
+      charity_net: {}
+      traefik_public:
+        aliases:
+          - charity-web
+
+  adminer:
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik_public
+      - traefik.http.routers.charity-db.rule=Host(`db.charity.of.by`)
+      - traefik.http.routers.charity-db.entrypoints=websecure
+      - traefik.http.routers.charity-db.tls=true
+      - traefik.http.routers.charity-db.tls.certresolver=letsencrypt
+      - traefik.http.routers.charity-db.service=charity-db
+      - traefik.http.services.charity-db.loadbalancer.server.port=8080
+    networks:
+      charity_net: {}
+      traefik_public:
+        aliases:
+          - charity-adminer
+
+networks:
+  traefik_public:
+    external: false
+    name: charity_traefik

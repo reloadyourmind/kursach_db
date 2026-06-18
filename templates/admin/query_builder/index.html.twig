@@ -1,0 +1,60 @@
+{% extends 'layouts/admin.html.twig' %}
+
+{% block title %}Конструктор запросов{% endblock %}
+
+{% block admin_page %}
+    {% include 'components/admin/page_header.html.twig' with {
+        title: 'SQL-конструктор',
+        subtitle: 'Визуальный построитель или произвольный SELECT-запрос',
+    } %}
+
+    <section class="admin-section" id="query-builder-app" data-execute-url="{{ path('app_admin_query_builder_execute') }}">
+        <div class="admin-tabs" role="tablist">
+            <button type="button" class="admin-tab is-active" data-tab="builder" role="tab" aria-selected="true">Конструктор</button>
+            <button type="button" class="admin-tab" data-tab="raw" role="tab" aria-selected="false">SQL-запрос</button>
+        </div>
+
+        <div class="admin-tab-panel" data-panel="builder" role="tabpanel">
+            <form id="query-builder-form">
+                <div class="admin-form-item" style="max-width: 360px; margin-bottom: 20px;">
+                    <label for="query-table">Таблица</label>
+                    <select id="query-table" required>
+                        <option value="">Выберите таблицу</option>
+                        {% for table in tables %}
+                            <option value="{{ table }}">{{ table }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div id="conditions-container"></div>
+                <button type="button" class="ant-btn ant-btn-default ant-btn-sm" id="add-condition" style="margin-bottom: 16px;">
+                    + Добавить условие
+                </button>
+                <div>
+                    <button type="submit" class="ant-btn ant-btn-primary">Выполнить запрос</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-tab-panel" data-panel="raw" role="tabpanel" hidden>
+            <form id="query-raw-form">
+                <div class="admin-form-item">
+                    <label for="query-sql">SQL (только SELECT)</label>
+                    <textarea id="query-sql" rows="8" placeholder="SELECT id, email FROM users LIMIT 10" spellcheck="false"></textarea>
+                </div>
+                <p style="font-size: 13px; color: var(--ant-color-text-tertiary); margin: 0 0 16px;">
+                    Разрешены только SELECT-запросы к таблицам системы. Результат ограничен 50 строками.
+                </p>
+                <button type="submit" class="ant-btn ant-btn-primary">Выполнить SQL</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="admin-section" id="query-results-section" hidden>
+        <h2 class="admin-section-title">Результат</h2>
+        <div id="query-results"></div>
+    </section>
+{% endblock %}
+
+{% block dashboard_scripts %}
+    <script type="module" src="{{ asset('js/query-builder.js') }}"></script>
+{% endblock %}

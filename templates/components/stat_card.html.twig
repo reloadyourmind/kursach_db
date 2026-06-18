@@ -1,0 +1,10 @@
+{# Ant Design Statistic card — vars: title, value, suffix (optional) #}
+<div class="ant-statistic">
+    <div class="ant-statistic-title">{{ title }}</div>
+    <div class="ant-statistic-content">
+        <span class="ant-statistic-content-value">{{ value }}</span>
+        {% if suffix is defined and suffix %}
+            <span class="ant-statistic-content-suffix">{{ suffix }}</span>
+        {% endif %}
+    </div>
+</div>

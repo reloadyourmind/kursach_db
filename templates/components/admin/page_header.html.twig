@@ -1,0 +1,12 @@
+{# vars: title, subtitle (optional), actions_html (optional) #}
+<div class="admin-page-header{% if actions_html is defined %} admin-page-header--with-actions{% endif %}">
+    <div>
+        <h1 class="dashboard-page-title">{{ title }}</h1>
+        {% if subtitle is defined and subtitle %}
+            <p class="dashboard-page-subtitle">{{ subtitle }}</p>
+        {% endif %}
+    </div>
+    {% if actions_html is defined %}
+        <div class="admin-page-actions">{{ actions_html|raw }}</div>
+    {% endif %}
+</div>

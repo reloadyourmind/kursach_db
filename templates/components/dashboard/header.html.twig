@@ -1,0 +1,17 @@
+<header class="dashboard-header">
+    <div class="dashboard-header-search">
+        <label class="visually-hidden" for="dashboard-search">Поиск</label>
+        <input id="dashboard-search" type="search" class="dashboard-search-input" placeholder="Поиск..." disabled>
+    </div>
+    <div class="dashboard-header-actions">
+        <button type="button" class="dashboard-icon-btn" aria-label="Уведомления" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        {% if app.user %}
+            <div class="dashboard-user">
+                <span class="dashboard-user-avatar" aria-hidden="true">{{ app.user.userIdentifier|slice(0, 1)|upper }}</span>
+                <span class="dashboard-user-name">{{ app.user.userIdentifier }}</span>
+            </div>
+        {% endif %}
+    </div>
+</header>

@@ -1,0 +1,20 @@
+{% macro delete_button(path, token_id, label) %}
+<form method="post" action="{{ path }}" class="d-inline" onsubmit="return confirm('{{ label|e('js') }}');">
+    <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+    <button type="submit" class="ant-btn ant-btn-default ant-btn-sm" style="color: var(--ant-color-error); border-color: #ffccc7;" aria-label="Удалить">&times;</button>
+</form>
+{% endmacro %}
+
+{% macro crud_header(title, new_path, subtitle) %}
+<div class="admin-page-header admin-page-header--with-actions">
+    <div>
+        <h1 class="dashboard-page-title">{{ title }}</h1>
+        {% if subtitle is defined and subtitle %}
+            <p class="dashboard-page-subtitle">{{ subtitle }}</p>
+        {% endif %}
+    </div>
+    <div class="admin-page-actions">
+        <a href="{{ new_path }}" class="ant-btn ant-btn-primary">+ Добавить</a>
+    </div>
+</div>
+{% endmacro %}

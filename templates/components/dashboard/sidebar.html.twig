@@ -1,0 +1,37 @@
+{# vars: menu_items [{label, route, route_params?, active?}], cta_label, cta_route, cta_route_params? #}
+<aside class="dashboard-sider" aria-label="Боковая навигация">
+    <a class="dashboard-sider-logo" href="{{ path(dashboard_home_route|default('app_manager_dashboard')) }}">
+        <span class="dashboard-sider-logo-icon" aria-hidden="true">♥</span>
+        Charity System
+    </a>
+
+    {% if cta_route is defined %}
+        <a href="{{ path(cta_route, cta_route_params|default({})) }}" class="ant-btn ant-btn-primary dashboard-sider-cta">
+            {{ cta_label }} +
+        </a>
+    {% endif %}
+
+    <nav class="dashboard-sider-menu">
+        <ul>
+            {% for item in menu_items %}
+                <li class="dashboard-sider-item{{ item.active|default(false) ? ' is-active' : '' }}">
+                    <a href="{{ path(item.route, item.route_params|default({})) }}">
+                        <span class="dashboard-sider-icon" aria-hidden="true">{{ item.icon|default('•') }}</span>
+                        {{ item.label }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+
+    <div class="dashboard-sider-footer">
+        {% if settings_route is defined %}
+            <a href="{{ path(settings_route) }}" class="dashboard-sider-link">Настройки</a>
+        {% endif %}
+        <div class="dashboard-sider-promo">
+            <strong>Публичный сайт</strong>
+            <p>Каталог фондов и проектов для доноров</p>
+            <a href="{{ path('app_home') }}" class="ant-btn ant-btn-default ant-btn-sm">Открыть</a>
+        </div>
+    </div>
+</aside>

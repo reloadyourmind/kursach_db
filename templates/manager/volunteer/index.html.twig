@@ -1,0 +1,34 @@
+{% extends 'layouts/manager.html.twig' %}
+{% import 'components/crud_macros.html.twig' as crud %}
+
+{% block title %}Волонтёры — Менеджер{% endblock %}
+
+{% block manager_page %}
+    {{ crud.crud_header('Волонтёры', path('app_manager_volunteer_new')) }}
+
+    <section class="app-section">
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>ФИО</th><th>Email</th><th>Телефон</th><th>Навыки</th><th class="text-end">Действия</th></tr>
+                </thead>
+                <tbody>
+                    {% for volunteer in volunteers %}
+                        <tr>
+                            <td>{{ volunteer.fullName }}</td>
+                            <td>{{ volunteer.email|default('—') }}</td>
+                            <td>{{ volunteer.phone|default('—') }}</td>
+                            <td>{{ volunteer.skills|default('—') }}</td>
+                            <td class="text-end">
+                                <a href="{{ path('app_manager_volunteer_edit', {id: volunteer.id}) }}" class="ant-btn ant-btn-default ant-btn-sm">Изменить</a>
+                                {{ crud.delete_button(path('app_manager_volunteer_delete', {id: volunteer.id}), 'delete-volunteer' ~ volunteer.id, 'Удалить волонтёра?') }}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5" class="ant-empty">Волонтёров нет.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

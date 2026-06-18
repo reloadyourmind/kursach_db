@@ -1,0 +1,36 @@
+<header class="ant-layout-header">
+    <div class="ant-header-inner">
+        <a class="ant-header-brand" href="{{ path('app_home') }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            Charity System
+        </a>
+        <nav class="ant-header-nav" aria-label="Основная навигация">
+            <ul class="ant-menu-horizontal">
+                <li class="ant-menu-item"><a href="{{ path('app_charities') }}">Фонды</a></li>
+                <li class="ant-menu-item"><a href="{{ path('app_projects') }}">Проекты</a></li>
+                {% if is_granted('ROLE_VOLUNTEER') %}
+                    <li class="ant-menu-item"><a href="{{ path('app_volunteer_dashboard') }}">Волонтёр</a></li>
+                {% endif %}
+                {% if is_granted('ROLE_MANAGER') %}
+                    <li class="ant-menu-item"><a href="{{ path('app_manager_dashboard') }}">Менеджер</a></li>
+                {% endif %}
+                {% if is_granted('ROLE_ADMIN') %}
+                    <li class="ant-menu-item"><a href="{{ path('app_admin_dashboard') }}">Админ</a></li>
+                {% endif %}
+                <li class="ant-menu-item-divider" aria-hidden="true"></li>
+                {% if app.user %}
+                    <li class="ant-menu-item">
+                        <a href="{{ path('app_dashboard') }}">{{ app.user.userIdentifier }}</a>
+                    </li>
+                    <li class="ant-menu-item"><a href="{{ path('app_logout') }}">Выход</a></li>
+                {% else %}
+                    <li class="ant-menu-item"><a href="{{ path('app_login') }}">Вход</a></li>
+                    <li class="ant-menu-item"><a href="{{ path('app_register_volunteer') }}">Стать волонтёром</a></li>
+                    <li class="ant-menu-item"><a href="{{ path('app_register') }}">Регистрация</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</header>

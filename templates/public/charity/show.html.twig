@@ -1,0 +1,47 @@
+{% extends 'layouts/public.html.twig' %}
+
+{% block title %}{{ charity.name }} — Charity System{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    {% include 'components/admin/page_header.html.twig' with {
+        title: charity.name,
+        subtitle: 'Рег. номер: ' ~ charity.regNumber,
+    } %}
+
+    <section class="app-section">
+        {% if charity.description %}<p>{{ charity.description }}</p>{% endif %}
+        {% if charity.contactInfo %}<p>{{ charity.contactInfo }}</p>{% endif %}
+        {% if charity.categories is not empty %}
+            <div style="margin-top: 12px;">
+                {% for category in charity.categories %}
+                    <span class="ant-tag ant-tag-blue">{{ category.name }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="app-section">
+        <h2 class="admin-section-title">Проекты фонда</h2>
+        {% if charity.projects is empty %}
+            <div class="ant-empty">Проекты пока не добавлены.</div>
+        {% else %}
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th>Проект</th><th>Статус</th><th class="text-end">Бюджет</th></tr></thead>
+                    <tbody>
+                        {% for project in charity.projects %}
+                            <tr>
+                                <td><a href="{{ path('app_project_show', {id: project.id}) }}">{{ project.name }}</a></td>
+                                <td><span class="ant-tag">{{ project.status }}</span></td>
+                                <td class="text-end">{{ project.currentBudget }} / {{ project.targetBudget }} BYN</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+        <a href="{{ path('app_charities') }}" class="ant-btn ant-btn-default" style="margin-top: 16px;">← К каталогу фондов</a>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'layouts/public.html.twig' %}
+
+{% block title %}Главная — Charity System{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    {# Hero #}
+    <section class="home-hero ant-row ant-row-middle" aria-labelledby="home-title">
+        <div class="ant-col ant-col-xs-24 ant-col-lg-14 home-hero-content">
+            <h1 id="home-title" class="ant-typography-display">
+                Помогайте там, где это действительно нужно
+            </h1>
+            <p class="ant-typography-lead">
+                Прозрачная платформа для благотворительных фондов: проекты, пожертвования,
+                волонтёры и отчётность в одном месте.
+            </p>
+            <div class="home-hero-actions no-print">
+                <a href="{{ path('app_projects') }}" class="ant-btn ant-btn-primary ant-btn-lg">
+                    Сделать пожертвование
+                </a>
+                <a href="{{ path('app_charities') }}" class="ant-btn ant-btn-default ant-btn-lg">
+                    Смотреть фонды
+                </a>
+            </div>
+        </div>
+
+        <div class="ant-col ant-col-xs-24 ant-col-lg-10">
+            <div class="ant-card ant-card-bordered stats-card">
+                <div class="ant-card-head">
+                    <div class="ant-card-head-title">Статистика системы</div>
+                </div>
+                <div class="ant-card-body">
+                    <div class="ant-row">
+                        <div class="ant-col ant-col-xs-12 ant-col-sm-12 ant-col-md-12">
+                            {% include 'components/stat_card.html.twig' with { title: 'Фонды', value: stats.charities } %}
+                        </div>
+                        <div class="ant-col ant-col-xs-12 ant-col-sm-12 ant-col-md-12">
+                            {% include 'components/stat_card.html.twig' with { title: 'Активные проекты', value: stats.projects } %}
+                        </div>
+                        <div class="ant-col ant-col-xs-12 ant-col-sm-12 ant-col-md-12">
+                            {% include 'components/stat_card.html.twig' with { title: 'Пожертвования', value: stats.donations } %}
+                        </div>
+                        <div class="ant-col ant-col-xs-24 ant-col-md-24">
+                            {% include 'components/stat_card.html.twig' with {
+                                title: 'Сумма сборов',
+                                value: stats.donations_total|number_format(2, '.', ' '),
+                                suffix: 'BYN'
+                            } %}
+                        </div>
+                        <div class="ant-col ant-col-xs-24 ant-col-md-24">
+                            {% include 'components/stat_card.html.twig' with {
+                                title: 'Оказано помощи',
+                                value: stats.assistance_total|number_format(2, '.', ' '),
+                                suffix: 'BYN'
+                            } %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'components/home_cta_blocks.html.twig' %}
+
+    {# Popular projects — signature: ant-progress #}
+    <section class="home-projects" aria-labelledby="popular-projects-title">
+        <h2 id="popular-projects-title" class="ant-typography-h2">Популярные проекты</h2>
+
+        {% if popularProjects is empty %}
+            <div class="ant-empty">
+                <p>Активных проектов пока нет.</p>
+                <a href="{{ path('app_charities') }}" class="ant-btn ant-btn-primary">Перейти к фондам</a>
+            </div>
+        {% else %}
+            <div class="ant-row ant-row-stretch">
+                {% for project in popularProjects %}
+                    <div class="ant-col ant-col-xs-24 ant-col-md-8">
+                        <article class="ant-card ant-card-bordered ant-card-hoverable project-card">
+                            <div class="ant-card-body">
+                                <h3 class="ant-card-head-title" style="margin-bottom: 4px;">{{ project.name }}</h3>
+                                <p class="project-card-meta">
+                                    <span class="ant-tag ant-tag-blue">{{ project.charity.name }}</span>
+                                </p>
+
+                                <div class="ant-progress ant-progress-line" role="progressbar"
+                                     aria-valuenow="{{ project.completionPercent }}"
+                                     aria-valuemin="0" aria-valuemax="100"
+                                     aria-label="Прогресс сбора для {{ project.name }}">
+                                    <div class="ant-progress-outer">
+                                        <div class="ant-progress-inner" style="width: {{ project.completionPercent }}%;"></div>
+                                    </div>
+                                    <span class="ant-progress-text">{{ project.completionPercent }}%</span>
+                                </div>
+
+                                <p class="project-card-budget">
+                                    {{ project.currentBudget }} / {{ project.targetBudget }} BYN
+                                </p>
+
+                                <div class="project-card-actions no-print">
+                                    <a href="{{ path('app_project_show', {id: project.id}) }}" class="ant-btn ant-btn-default ant-btn-sm">
+                                        Подробнее
+                                    </a>
+                                    {% if project.status == 'active' %}
+                                        <a href="{{ path('app_donate', {projectId: project.id}) }}" class="ant-btn ant-btn-primary ant-btn-sm">
+                                            Пожертвовать
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

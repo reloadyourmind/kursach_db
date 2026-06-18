@@ -1,0 +1,20 @@
+{% extends 'layouts/auth.html.twig' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card">
+    <h1 class="dashboard-page-title">Регистрация донора</h1>
+    <p class="dashboard-page-subtitle">Для волонтёров — <a href="{{ path('app_register_volunteer') }}">отдельная форма</a></p>
+
+    {{ form_start(registrationForm) }}
+        <div class="admin-form-item">{{ form_row(registrationForm.email) }}</div>
+        <div class="admin-form-item">{{ form_row(registrationForm.plainPassword) }}</div>
+        <button class="ant-btn ant-btn-primary" type="submit" style="width: 100%; margin-top: 8px;">Зарегистрироваться</button>
+    {{ form_end(registrationForm) }}
+
+    <p style="text-align: center; margin-top: 16px; font-size: 14px; color: var(--ant-color-text-secondary);">
+        Уже есть аккаунт? <a href="{{ path('app_login') }}">Войти</a>
+    </p>
+</div>
+{% endblock %}

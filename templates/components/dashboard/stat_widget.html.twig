@@ -1,0 +1,13 @@
+{# vars: icon, icon_bg, label, value, suffix (optional) #}
+<div class="dashboard-stat-widget ant-card">
+    <div class="ant-card-body">
+        <div class="dashboard-stat-widget-top">
+            <span class="dashboard-stat-icon dashboard-stat-icon--{{ icon_bg|default('blue') }}" aria-hidden="true">{{ icon|raw }}</span>
+        </div>
+        <div class="dashboard-stat-value">{{ value }}</div>
+        <div class="dashboard-stat-label">{{ label }}</div>
+        {% if suffix is defined and suffix %}
+            <div class="dashboard-stat-suffix">{{ suffix }}</div>
+        {% endif %}
+    </div>
+</div>

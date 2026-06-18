@@ -1,0 +1,74 @@
+{% extends 'layouts/admin.html.twig' %}
+
+{% block title %}Панель администратора{% endblock %}
+
+{% block admin_page %}
+    {% set d = dashboard %}
+    <h1 class="dashboard-page-title">Обзор системы</h1>
+    <p class="dashboard-page-subtitle">Сводная статистика по всем фондам и пользователям</p>
+
+    <div class="dashboard-stats-row ant-row">
+        <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-6">
+            {% include 'components/dashboard/stat_widget.html.twig' with {
+                icon: '♥', icon_bg: 'purple',
+                label: 'Благотворительных фондов',
+                value: d.stats.charities
+            } %}
+        </div>
+        <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-6">
+            {% include 'components/dashboard/stat_widget.html.twig' with {
+                icon: '◫', icon_bg: 'teal',
+                label: 'Активных проектов',
+                value: d.stats.projects
+            } %}
+        </div>
+        <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-6">
+            {% include 'components/dashboard/stat_widget.html.twig' with {
+                icon: '💳', icon_bg: 'orange',
+                label: 'Пожертвований',
+                value: d.stats.donations
+            } %}
+        </div>
+        <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-6">
+            {% include 'components/dashboard/stat_widget.html.twig' with {
+                icon: '👤', icon_bg: 'blue',
+                label: 'Пользователей',
+                value: d.stats.users
+            } %}
+        </div>
+    </div>
+
+    {% include 'components/dashboard/quick_actions.html.twig' with {
+        title: 'Быстрые действия',
+        subtitle: 'Частые задачи администратора',
+        actions: [
+            { label: 'Пользователи', route: 'app_admin_users', icon: '👤' },
+            { label: 'Журнал аудита', route: 'app_admin_audit_logs', icon: '📋' },
+            { label: 'Резервные копии', route: 'app_admin_backups', icon: '☁' },
+            { label: 'Отчёты', route: 'app_admin_reports', icon: '📊' },
+            { label: 'SQL-конструктор', route: 'app_admin_query_builder', icon: '⌘' },
+        ],
+    } %}
+
+    {% set audit_rows = [] %}
+    {% for log in d.recentAudit %}
+        {% set audit_rows = audit_rows|merge([{ name: log.action ~ ' · ' ~ log.tableName, value: log.createdAt|date('d.m H:i') }]) %}
+    {% endfor %}
+
+    {% set charity_rows = [] %}
+    {% for c in d.charityBreakdown %}
+        {% set charity_rows = charity_rows|merge([{ label: c.name, value: c.value }]) %}
+    {% endfor %}
+
+    {% include 'components/dashboard/widgets.html.twig' with {
+        chartData: d.chartData,
+        sparkline: d.sparkline,
+        breakdown: charity_rows,
+        breakdown_title: 'Топ фондов по пожертвованиям',
+        table_rows: audit_rows,
+        table_title: 'Последние записи аудита',
+        highlight_value: d.stats.donationsTotal|number_format(0, '.', ' ') ~ ' BYN',
+        highlight_label: 'Общая сумма пожертвований',
+        avgCompletion: d.avgCompletion,
+    } %}
+{% endblock %}

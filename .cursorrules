@@ -1,0 +1,41 @@
+# .cursorrules
+
+## Project Context
+- **Project Name:** Charity Organization Management System (Система управления данными о благотворительных организациях)
+- **Tech Stack:** PHP 8.2+, Symfony 7+, Twig, MariaDB (MySQL), minimal JavaScript (Vanilla/Stimulus).
+- **Architecture:** MVC (Model-View-Controller) pattern.
+- **Core Principles:** SOLID, KISS, DRY. Maximize code reuse.
+
+## PHP & Symfony Guidelines
+- Follow PSR-12 coding standards.
+- Use strict typing (`declare(strict_types=1);`).
+- Controllers must be thin. All business logic should reside in Services.
+- Use Symfony Dependency Injection and Autowiring.
+- Use Doctrine ORM for basic CRUD operations, but utilize Doctrine DBAL or raw SQL (PDO) for complex queries, calling stored procedures, and functions as required by the specification.
+- Use Symfony Forms for data input and validation.
+
+## Database (MariaDB) Rules
+- The database must contain exactly **15 tables**.
+- Must implement exactly **7 triggers**, **7 stored procedures**, and **7 functions**.
+- Must include **10 complex SQL queries**.
+- Database interactions must be secure (use prepared statements to prevent SQL injection).
+- Implement an `audit_logs` table to satisfy the journaling/logging requirement.
+
+## Frontend (Twig & JS)
+- Use Twig for all HTML rendering. Keep logic in templates to an absolute minimum.
+- Use a CSS framework (e.g., Bootstrap 5 or Tailwind CSS) for a clean, responsive UI.
+- Use JavaScript sparingly, primarily for dynamic UI elements (like the dynamic query builder for admins), printing functionality, and triggering exports.
+
+## Access Control & Security
+- Implement Multi-User mode with Role-Based Access Control (RBAC).
+- Roles: `ROLE_ADMIN` (full access, query builder, backups), `ROLE_MANAGER` (manage specific charities/projects), `ROLE_USER` (view data, make donations).
+- Protect routes and actions using Symfony Security component.
+
+## Specific Feature Implementation
+- **Dynamic Queries:** Admins must have an interface to dynamically build and execute custom SQL queries.
+- **Reports & Export:** Implement functionality to generate reports, print them, and export to MS Office formats (e.g., CSV/Excel using PhpSpreadsheet, Word using PhpWord).
+- **Backups:** Implement Symfony Console Commands to trigger database backups (mysqldump) and restores. These should be accessible via the Admin UI and schedulable via cron.
+- **Logging:** Use Monolog for application-level logging, and database triggers for data-level journaling.
+
+## Database Routines Skill
+- When implementing triggers, stored procedures, or functions, follow `.cursor/skills/charity-db-routines/SKILL.md`.

@@ -1,0 +1,33 @@
+{% extends 'layouts/public.html.twig' %}
+
+{% block title %}{{ project.name }} — Charity System{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    {% include 'components/admin/page_header.html.twig' with {
+        title: project.name,
+        subtitle: project.charity.name,
+        actions_html: isActive ? '<a href="' ~ path('app_donate', {projectId: project.id}) ~ '" class="ant-btn ant-btn-primary">Пожертвовать</a>' : '',
+    } %}
+
+    <section class="app-section">
+        {% if project.description %}<p>{{ project.description }}</p>{% endif %}
+
+        <h2 class="admin-section-title">Сбор средств</h2>
+        <div class="ant-progress ant-progress-line" role="progressbar" aria-valuenow="{{ completionPct }}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 12px;">
+            <div class="ant-progress-outer"><div class="ant-progress-inner" style="width: {{ completionPct }}%;"></div></div>
+            <span class="ant-progress-text">{{ completionPct }}%</span>
+        </div>
+        <p><strong>{{ project.currentBudget }}</strong> из {{ project.targetBudget }} BYN</p>
+        <p class="project-card-budget">
+            {{ project.startDate|date('d.m.Y') }}{% if project.endDate %} — {{ project.endDate|date('d.m.Y') }}{% endif %}
+        </p>
+
+        {% if not isActive %}
+            <div class="ant-alert ant-alert-warning" style="margin-top: 16px;">Проект не принимает пожертвования.</div>
+        {% endif %}
+
+        <a href="{{ path('app_projects') }}" class="ant-btn ant-btn-default" style="margin-top: 16px;">← К каталогу проектов</a>
+    </section>
+</div>
+{% endblock %}

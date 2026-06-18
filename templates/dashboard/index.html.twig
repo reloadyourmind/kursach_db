@@ -1,0 +1,72 @@
+{% extends 'layouts/donor.html.twig' %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block donor_page %}
+    <h1 class="dashboard-page-title">Личный кабинет донора</h1>
+    <p class="dashboard-page-subtitle">История пожертвований и статус партнёра</p>
+
+    {% if donor is null %}
+        <section class="app-section">
+            <div class="ant-alert ant-alert-info">Профиль донора не найден. Сделайте первое пожертвование или обратитесь к администратору.</div>
+            <a href="{{ path('app_projects') }}" class="ant-btn ant-btn-primary" style="margin-top: 16px;">Перейти к проектам</a>
+        </section>
+    {% else %}
+        <div class="dashboard-stats-row ant-row">
+            <div class="ant-col ant-col-xs-24 ant-col-sm-8">
+                {% include 'components/dashboard/stat_widget.html.twig' with {
+                    icon: '★', icon_bg: 'orange',
+                    label: 'Статус донора',
+                    value: tier
+                } %}
+            </div>
+            <div class="ant-col ant-col-xs-24 ant-col-sm-8">
+                {% include 'components/dashboard/stat_widget.html.twig' with {
+                    icon: '💳', icon_bg: 'purple',
+                    label: 'Всего пожертвовано',
+                    value: totalDonated|number_format(2, '.', ' '),
+                    suffix: 'BYN'
+                } %}
+            </div>
+            <div class="ant-col ant-col-xs-24 ant-col-sm-8">
+                {% include 'components/dashboard/stat_widget.html.twig' with {
+                    icon: '♥', icon_bg: 'blue',
+                    label: 'Количество пожертвований',
+                    value: donations|length
+                } %}
+            </div>
+        </div>
+
+        <section class="app-section">
+            <h2 class="admin-section-title">История пожертвований</h2>
+            {% if donations is empty %}
+                <div class="ant-empty">Пожертвований пока нет.</div>
+            {% else %}
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Фонд</th>
+                                <th>Сумма</th>
+                                <th>Назначение</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for donation in donations %}
+                                <tr>
+                                    <td>{{ donation.donationDate|date('d.m.Y') }}</td>
+                                    <td>{{ donation.charity.name }}</td>
+                                    <td>{{ donation.amount }} BYN</td>
+                                    <td>{{ donation.purpose|default('—') }}</td>
+                                    <td><span class="ant-tag ant-tag-blue">{{ donation.status }}</span></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock %}

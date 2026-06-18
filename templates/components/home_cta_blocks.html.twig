@@ -1,0 +1,48 @@
+<section class="home-cta" aria-labelledby="home-cta-title">
+    <h2 id="home-cta-title" class="ant-typography-h2">Присоединяйтесь к платформе</h2>
+    <p class="home-cta-lead">Выберите, как хотите помогать: своим временем или финансовой поддержкой проектов.</p>
+
+    <div class="ant-row home-cta-row">
+        <div class="ant-col ant-col-xs-24 ant-col-md-12">
+            <article class="home-cta-card home-cta-card--volunteer ant-card ant-card-bordered ant-card-hoverable">
+                <div class="ant-card-body">
+                    <span class="home-cta-icon" aria-hidden="true">👥</span>
+                    <h3 class="home-cta-title">Стать волонтёром</h3>
+                    <p class="home-cta-text">
+                        Участвуйте в мероприятиях фондов, помогайте на местах и отслеживайте
+                        свои задания в личном кабинете волонтёра.
+                    </p>
+                    <ul class="home-cta-list">
+                        <li>Гибкий график участия</li>
+                        <li>Назначения от менеджеров фондов</li>
+                        <li>Кабинет с активными задачами</li>
+                    </ul>
+                    <a href="{{ path('app_register_volunteer') }}" class="ant-btn ant-btn-primary ant-btn-lg home-cta-btn">
+                        Зарегистрироваться волонтёром
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <div class="ant-col ant-col-xs-24 ant-col-md-12">
+            <article class="home-cta-card home-cta-card--donor ant-card ant-card-bordered ant-card-hoverable">
+                <div class="ant-card-body">
+                    <span class="home-cta-icon" aria-hidden="true">🤝</span>
+                    <h3 class="home-cta-title">Стать донором-партнёром</h3>
+                    <p class="home-cta-text">
+                        Создайте аккаунт донора, поддерживайте проекты и получайте статус партнёра
+                        с историей пожертвований и уровнем участия.
+                    </p>
+                    <ul class="home-cta-list">
+                        <li>Прозрачная история пожертвований</li>
+                        <li>Уровни Bronze, Silver, Gold</li>
+                        <li>Личный кабинет донора</li>
+                    </ul>
+                    <a href="{{ path('app_register') }}" class="ant-btn ant-btn-primary ant-btn-lg home-cta-btn">
+                        Зарегистрироваться донором
+                    </a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>

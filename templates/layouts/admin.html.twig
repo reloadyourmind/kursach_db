@@ -1,0 +1,25 @@
+{% extends 'layouts/dashboard.html.twig' %}
+
+{% set admin_route = app.request.attributes.get('_route') %}
+
+{% block dashboard_sidebar %}
+    {% include 'components/dashboard/sidebar.html.twig' with {
+        dashboard_home_route: 'app_admin_dashboard',
+        cta_label: 'Создать бэкап',
+        cta_route: 'app_admin_backups',
+        menu_items: [
+            { label: 'Обзор', route: 'app_admin_dashboard', icon: '▦', active: admin_route == 'app_admin_dashboard' },
+            { label: 'Пользователи', route: 'app_admin_users', icon: '👤', active: admin_route starts with 'app_admin_user' },
+            { label: 'Журнал аудита', route: 'app_admin_audit_logs', icon: '📋', active: admin_route == 'app_admin_audit_logs' },
+            { label: 'Резервные копии', route: 'app_admin_backups', icon: '☁', active: admin_route starts with 'app_admin_backup' },
+            { label: 'Отчёты', route: 'app_admin_reports', icon: '📊', active: admin_route == 'app_admin_reports' },
+            { label: 'SQL-конструктор', route: 'app_admin_query_builder', icon: '⌘', active: admin_route starts with 'app_admin_query_builder' },
+        ],
+    } %}
+{% endblock %}
+
+{% block dashboard_content %}
+    <div class="dashboard-overview admin-page">
+        {% block admin_page %}{% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{# vars: title, subtitle (optional), actions [{label, route, route_params?, icon?}] #}
+<section class="dashboard-section">
+    <div class="dashboard-section-head">
+        <div>
+            <h2 class="dashboard-section-title">{{ title|default('Быстрые действия') }}</h2>
+            {% if subtitle is defined %}
+                <p class="dashboard-section-subtitle">{{ subtitle }}</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="dashboard-quick-actions">
+        {% for action in actions|default([]) %}
+            <a href="{{ path(action.route, action.route_params|default({})) }}" class="dashboard-quick-action">
+                <span class="dashboard-quick-action-icon" aria-hidden="true">{{ action.icon|default('→') }}</span>
+                <span class="dashboard-quick-action-label">{{ action.label }}</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>

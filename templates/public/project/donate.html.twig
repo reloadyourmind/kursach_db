@@ -1,0 +1,47 @@
+{% extends 'layouts/public.html.twig' %}
+
+{% block title %}Пожертвование — {{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    {% include 'components/admin/page_header.html.twig' with {
+        title: 'Пожертвование',
+        subtitle: 'Проект «' ~ project.name ~ '» · ' ~ project.charity.name,
+    } %}
+
+    <section class="app-section" style="max-width: 640px;">
+        {{ form_start(form) }}
+            {{ form_row(form.amount) }}
+            {{ form_row(form.purpose) }}
+
+            {% if form.donorType is defined %}
+                <div id="donor-fields">
+                    {{ form_row(form.donorType, {attr: {id: 'donor-type-select'}}) }}
+                    {{ form_row(form.firstName) }}
+                    {{ form_row(form.lastName) }}
+                    {{ form_row(form.email) }}
+                    {{ form_row(form.phone) }}
+                    <div id="corporate-fields" hidden>
+                        {{ form_row(form.taxId) }}
+                    </div>
+                </div>
+            {% else %}
+                <div class="ant-alert ant-alert-info">Вы вошли как {{ app.user.userIdentifier }}. Пожертвование будет привязано к вашему профилю донора.</div>
+            {% endif %}
+
+            <button type="submit" class="ant-btn ant-btn-primary ant-btn-lg" style="margin-top: 16px;">Пожертвовать</button>
+        {{ form_end(form) }}
+    </section>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+document.getElementById('donor-type-select')?.addEventListener('change', (e) => {
+    const corporate = document.getElementById('corporate-fields');
+    if (corporate) {
+        corporate.hidden = e.target.value !== 'corporate';
+    }
+});
+</script>
+{% endblock %}

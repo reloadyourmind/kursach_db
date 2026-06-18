@@ -1,0 +1,63 @@
+{% extends 'layouts/volunteer.html.twig' %}
+
+{% block title %}Кабинет волонтёра{% endblock %}
+
+{% block volunteer_page %}
+    <h1 class="dashboard-page-title">Кабинет волонтёра</h1>
+    <p class="dashboard-page-subtitle">Профиль и назначения на проекты</p>
+
+    {% if volunteer %}
+        <div class="ant-row">
+            <div class="ant-col ant-col-xs-24 ant-col-lg-8">
+                <section class="app-section">
+                    <h2 class="admin-section-title">{{ volunteer.fullName }}</h2>
+                    <ul class="home-cta-list" style="margin-bottom: 0;">
+                        <li><strong>Email:</strong> {{ volunteer.email }}</li>
+                        <li><strong>Телефон:</strong> {{ volunteer.phone ?? '—' }}</li>
+                        <li><strong>Навыки:</strong> {{ volunteer.skills ?? '—' }}</li>
+                    </ul>
+                </section>
+            </div>
+            <div class="ant-col ant-col-xs-24 ant-col-lg-16">
+                <section class="app-section">
+                    <h2 class="admin-section-title">Мои назначения на проекты</h2>
+                    {% if assignments is empty %}
+                        <div class="ant-empty">Пока нет назначений на проекты.</div>
+                    {% else %}
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Проект</th>
+                                        <th>Фонд</th>
+                                        <th>Роль</th>
+                                        <th>Часы</th>
+                                        <th>Период</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for assignment in assignments %}
+                                        <tr>
+                                            <td>{{ assignment.project.name }}</td>
+                                            <td>{{ assignment.project.charity.name }}</td>
+                                            <td>{{ assignment.role ?? '—' }}</td>
+                                            <td>{{ assignment.hoursWorked }}</td>
+                                            <td>
+                                                {{ assignment.startDate|date('d.m.Y') }}
+                                                {% if assignment.endDate %} — {{ assignment.endDate|date('d.m.Y') }}{% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                </section>
+            </div>
+        </div>
+    {% else %}
+        <section class="app-section">
+            <div class="ant-alert ant-alert-warning">Профиль волонтёра не найден. Обратитесь к администратору.</div>
+        </section>
+    {% endif %}
+{% endblock %}

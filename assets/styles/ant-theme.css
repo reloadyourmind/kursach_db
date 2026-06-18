@@ -1,0 +1,622 @@
+/* Ant Design 5 tokens + component styles for Twig MPA (charity project) */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --ant-color-primary: #2563eb;
+    --ant-color-primary-hover: #1d4ed8;
+    --ant-color-success: #16a34a;
+    --ant-color-warning: #d97706;
+    --ant-color-error: #dc2626;
+    --ant-color-text: rgba(0, 0, 0, 0.88);
+    --ant-color-text-secondary: rgba(0, 0, 0, 0.65);
+    --ant-color-text-tertiary: rgba(0, 0, 0, 0.45);
+    --ant-color-border: #d9d9d9;
+    --ant-color-bg-layout: #f5f5f5;
+    --ant-color-bg-container: #ffffff;
+    --ant-border-radius: 6px;
+    --ant-border-radius-lg: 8px;
+    --ant-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+    --ant-box-shadow-secondary: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+    --charity-font-display: 'DM Sans', system-ui, sans-serif;
+    --charity-font-body: 'Inter', system-ui, sans-serif;
+    --app-content-max-width: 1280px;
+}
+
+/* Layout */
+.ant-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--ant-color-bg-layout);
+    font-family: var(--charity-font-body);
+    color: var(--ant-color-text);
+}
+
+.ant-layout-header {
+    background: var(--ant-color-bg-container);
+    border-bottom: 1px solid var(--ant-color-border);
+    padding: 0 24px;
+    height: 64px;
+    line-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.ant-layout-content {
+    flex: 1;
+    padding: 24px;
+}
+
+.ant-layout-content:has(.ant-layout-content-inner),
+.ant-layout-content:has(.auth-page),
+.ant-layout-content.dashboard-main-shell {
+    padding: 0;
+    background: var(--dashboard-bg, #f4f7fe);
+}
+
+.ant-layout-footer {
+    background: var(--ant-color-bg-container);
+    border-top: 1px solid var(--ant-color-border);
+    padding: 24px 50px;
+    text-align: center;
+    color: var(--ant-color-text-secondary);
+    font-size: 14px;
+}
+
+.ant-layout-content-inner {
+    max-width: var(--app-content-max-width);
+    margin: 0 auto;
+    width: 100%;
+    padding: 28px 32px 40px;
+    box-sizing: border-box;
+}
+
+/* Grid */
+.ant-row {
+    display: flex;
+    flex-flow: row wrap;
+    margin-left: -12px;
+    margin-right: -12px;
+    row-gap: 24px;
+}
+
+.ant-row-middle {
+    align-items: center;
+}
+
+.ant-row-stretch {
+    align-items: stretch;
+}
+
+[class*='ant-col'] {
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+}
+
+.ant-col-24 { flex: 0 0 100%; max-width: 100%; }
+.ant-col-12 { flex: 0 0 50%; max-width: 50%; }
+.ant-col-8 { flex: 0 0 33.333%; max-width: 33.333%; }
+
+@media (max-width: 767px) {
+    .ant-col-xs-24 { flex: 0 0 100%; max-width: 100%; }
+    .ant-col-sm-12 { flex: 0 0 50%; max-width: 50%; }
+}
+
+@media (min-width: 768px) {
+    .ant-col-md-12 { flex: 0 0 50%; max-width: 50%; }
+    .ant-col-md-8 { flex: 0 0 33.333%; max-width: 33.333%; }
+    .ant-col-md-6 { flex: 0 0 25%; max-width: 25%; }
+}
+
+@media (min-width: 992px) {
+    .ant-col-lg-14 { flex: 0 0 58.333%; max-width: 58.333%; }
+    .ant-col-lg-10 { flex: 0 0 41.667%; max-width: 41.667%; }
+    .ant-col-lg-8 { flex: 0 0 33.333%; max-width: 33.333%; }
+}
+
+/* Typography */
+.ant-typography-display {
+    font-family: var(--charity-font-display);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 16px;
+    color: var(--ant-color-text);
+}
+
+.ant-typography-lead {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--ant-color-text-secondary);
+    margin: 0 0 24px;
+}
+
+.ant-typography-h2 {
+    font-family: var(--charity-font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+/* Card */
+.ant-card {
+    background: var(--ant-color-bg-container);
+    border-radius: var(--ant-border-radius-lg);
+    border: 1px solid var(--ant-color-border);
+    box-shadow: var(--ant-box-shadow);
+}
+
+.ant-card-bordered {
+    border: 1px solid var(--ant-color-border);
+}
+
+.ant-card-head {
+    padding: 16px 24px 0;
+    border-bottom: none;
+}
+
+.ant-card-head-title {
+    font-family: var(--charity-font-display);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ant-card-body {
+    padding: 24px;
+}
+
+.ant-card-hoverable {
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.ant-card-hoverable:hover {
+    box-shadow: var(--ant-box-shadow-secondary);
+    transform: translateY(-2px);
+}
+
+/* Button */
+.ant-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.571;
+    height: 32px;
+    padding: 4px 15px;
+    border-radius: var(--ant-border-radius);
+    border: 1px solid var(--ant-color-border);
+    background: var(--ant-color-bg-container);
+    color: var(--ant-color-text);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.ant-btn:focus-visible {
+    outline: 2px solid var(--ant-color-primary);
+    outline-offset: 2px;
+}
+
+.ant-btn-lg {
+    height: 40px;
+    padding: 6px 20px;
+    font-size: 16px;
+}
+
+.ant-btn-sm {
+    height: 24px;
+    padding: 0 7px;
+    font-size: 12px;
+}
+
+.ant-btn-primary {
+    background: var(--ant-color-primary);
+    border-color: var(--ant-color-primary);
+    color: #fff;
+}
+
+.ant-btn-primary:hover {
+    background: var(--ant-color-primary-hover);
+    border-color: var(--ant-color-primary-hover);
+    color: #fff;
+}
+
+.ant-btn-default {
+    background: var(--ant-color-bg-container);
+    border-color: var(--ant-color-border);
+    color: var(--ant-color-text);
+}
+
+.ant-btn-default:hover {
+    color: var(--ant-color-primary);
+    border-color: var(--ant-color-primary);
+}
+
+/* Statistic */
+.ant-statistic {
+    text-align: left;
+}
+
+.ant-statistic-title {
+    font-size: 14px;
+    color: var(--ant-color-text-secondary);
+    margin-bottom: 4px;
+}
+
+.ant-statistic-content {
+    font-family: var(--charity-font-display);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ant-color-text);
+    line-height: 1.2;
+}
+
+.ant-statistic-content-suffix {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ant-color-text-secondary);
+    margin-left: 4px;
+}
+
+/* Progress */
+.ant-progress {
+    margin-bottom: 8px;
+}
+
+.ant-progress-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ant-progress-outer {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.ant-progress-inner {
+    height: 100%;
+    background: var(--ant-color-primary);
+    border-radius: 100px;
+    transition: width 0.6s ease;
+}
+
+.ant-progress-text {
+    font-size: 12px;
+    color: var(--ant-color-text-secondary);
+    min-width: 2.5em;
+}
+
+/* Tag */
+.ant-tag {
+    display: inline-block;
+    padding: 0 7px;
+    font-size: 12px;
+    line-height: 20px;
+    border-radius: 4px;
+    border: 1px solid var(--ant-color-border);
+    background: rgba(0, 0, 0, 0.02);
+    color: var(--ant-color-text-secondary);
+}
+
+.ant-tag-blue {
+    color: var(--ant-color-primary);
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+/* Menu / Header nav */
+.ant-menu-horizontal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    line-height: 1;
+}
+
+.ant-menu-item {
+    padding: 0 12px;
+    line-height: 64px;
+}
+
+.ant-menu-item a {
+    color: var(--ant-color-text);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.ant-menu-item a:hover {
+    color: var(--ant-color-primary);
+}
+
+.ant-menu-item-divider {
+    width: 1px;
+    height: 16px;
+    background: var(--ant-color-border);
+    align-self: center;
+}
+
+.ant-header-brand {
+    font-family: var(--charity-font-display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--ant-color-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.ant-header-brand:hover {
+    color: var(--ant-color-primary-hover);
+}
+
+.ant-header-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ant-header-inner {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* Alert */
+.ant-alert {
+    padding: 12px 16px;
+    border-radius: var(--ant-border-radius);
+    margin-bottom: 16px;
+    font-size: 14px;
+    border: 1px solid;
+}
+
+.ant-alert-success {
+    background: #f6ffed;
+    border-color: #b7eb8f;
+    color: var(--ant-color-text);
+}
+
+.ant-alert-info {
+    background: #e6f4ff;
+    border-color: #91caff;
+}
+
+.ant-alert-warning {
+    background: #fffbe6;
+    border-color: #ffe58f;
+}
+
+.ant-alert-error {
+    background: #fff2f0;
+    border-color: #ffccc7;
+}
+
+/* Empty */
+.ant-empty {
+    text-align: center;
+    padding: 32px 0;
+    color: var(--ant-color-text-tertiary);
+}
+
+/* Home page */
+.home-page .home-hero {
+    margin-bottom: 48px;
+}
+
+.home-page .home-cta {
+    margin-bottom: 56px;
+}
+
+.home-page .home-cta-lead {
+    font-size: 16px;
+    color: var(--ant-color-text-secondary);
+    margin: 0 0 28px;
+    max-width: 640px;
+}
+
+.home-page .home-cta-row {
+    row-gap: 24px;
+}
+
+.home-page .home-cta-card {
+    height: 100%;
+}
+
+.home-page .home-cta-card .ant-card-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 320px;
+    padding: 28px;
+}
+
+.home-page .home-cta-card--volunteer {
+    border-top: 4px solid #0d9488;
+}
+
+.home-page .home-cta-card--donor {
+    border-top: 4px solid var(--ant-color-primary);
+}
+
+.home-page .home-cta-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.home-page .home-cta-card--volunteer .home-cta-icon {
+    background: #ccfbf1;
+}
+
+.home-page .home-cta-card--donor .home-cta-icon {
+    background: #eff6ff;
+}
+
+.home-page .home-cta-title {
+    font-family: var(--charity-font-display);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.home-page .home-cta-text {
+    font-size: 15px;
+    color: var(--ant-color-text-secondary);
+    margin: 0 0 16px;
+    line-height: 1.6;
+}
+
+.home-page .home-cta-list {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    flex: 1;
+}
+
+.home-page .home-cta-list li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--ant-color-text);
+}
+
+.home-page .home-cta-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--ant-color-success);
+    font-weight: 700;
+}
+
+.home-page .home-cta-btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.home-page .home-cta-card--volunteer .home-cta-btn {
+    background: #0d9488;
+    border-color: #0d9488;
+}
+
+.home-page .home-cta-card--volunteer .home-cta-btn:hover {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #fff;
+}
+
+.home-page .home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.home-page .stats-card .ant-row {
+    row-gap: 16px;
+}
+
+.home-page .project-card-meta {
+    font-size: 13px;
+    color: var(--ant-color-text-secondary);
+    margin-bottom: 12px;
+}
+
+.home-page .project-card-budget {
+    font-size: 13px;
+    color: var(--ant-color-text-tertiary);
+    margin-bottom: 16px;
+}
+
+.home-page .project-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.home-page .project-card .ant-card-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 220px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-page .home-hero-content {
+        animation: home-fade-in 0.5s ease-out;
+    }
+}
+
+@keyframes home-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .home-hero-content,
+    .ant-progress-inner,
+    .ant-card-hoverable {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .ant-layout-header {
+        height: auto;
+        min-height: 64px;
+        padding: 12px 16px;
+    }
+
+    .ant-menu-item {
+        line-height: 36px;
+    }
+
+    .ant-layout-content {
+        padding: 16px;
+    }
+}
+
+@media print {
+    .ant-layout-header,
+    .ant-layout-footer,
+    .no-print,
+    .ant-btn {
+        display: none !important;
+    }
+}

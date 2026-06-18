@@ -1,0 +1,22 @@
+{% extends 'layouts/dashboard.html.twig' %}
+
+{% set donor_route = app.request.attributes.get('_route') %}
+
+{% block dashboard_sidebar %}
+    {% include 'components/dashboard/sidebar.html.twig' with {
+        dashboard_home_route: 'app_dashboard',
+        cta_label: 'Пожертвовать',
+        cta_route: 'app_projects',
+        menu_items: [
+            { label: 'Обзор', route: 'app_dashboard', icon: '▦', active: donor_route == 'app_dashboard' },
+            { label: 'Проекты', route: 'app_projects', icon: '◫', active: donor_route starts with 'app_project' },
+            { label: 'Фонды', route: 'app_charities', icon: '♥', active: donor_route starts with 'app_charity' },
+        ],
+    } %}
+{% endblock %}
+
+{% block dashboard_content %}
+    <div class="dashboard-overview app-page">
+        {% block donor_page %}{% endblock %}
+    </div>
+{% endblock %}

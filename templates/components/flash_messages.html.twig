@@ -1,0 +1,14 @@
+{% set ant_type = {
+    'success': 'success',
+    'error': 'error',
+    'danger': 'error',
+    'warning': 'warning',
+    'info': 'info'
+} %}
+{% for label, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="ant-alert ant-alert-{{ ant_type[label]|default('info') }}" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endfor %}

@@ -1,0 +1,76 @@
+{% extends 'layouts/manager.html.twig' %}
+
+{% block title %}Панель менеджера{% endblock %}
+
+{% block manager_page %}
+    {% if charity is null %}
+        <div class="ant-alert ant-alert-warning">
+            Ваш аккаунт не привязан к благотворительному фонду. Обратитесь к администратору.
+        </div>
+    {% else %}
+        <h1 class="dashboard-page-title">Обзор</h1>
+        <p class="dashboard-page-subtitle">Фонд «{{ charity.name }}» — сводка по проектам и пожертвованиям</p>
+
+        {% set d = dashboard %}
+        <div class="dashboard-stats-row ant-row">
+            <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-6">
+                {% include 'components/dashboard/stat_widget.html.twig' with {
+                    icon: '♥', icon_bg: 'purple',
+                    label: 'Всего пожертвований',
+                    value: d.stats.totalDonations|number_format(0, '.', ' '),
+                    suffix: 'BYN'
+                } %}
+            </div>
+            <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-6">
+                {% include 'components/dashboard/stat_widget.html.twig' with {
+                    icon: '🤝', icon_bg: 'teal',
+                    label: 'Оказано помощи',
+                    value: d.stats.totalAssistance|number_format(0, '.', ' '),
+                    suffix: 'BYN'
+                } %}
+            </div>
+            <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-6">
+                {% include 'components/dashboard/stat_widget.html.twig' with {
+                    icon: '👥', icon_bg: 'orange',
+                    label: 'Активных волонтёров',
+                    value: d.stats.activeVolunteers
+                } %}
+            </div>
+            <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-6">
+                {% include 'components/dashboard/stat_widget.html.twig' with {
+                    icon: '◫', icon_bg: 'blue',
+                    label: 'Активных проектов',
+                    value: d.stats.activeProjects
+                } %}
+            </div>
+        </div>
+
+        {% include 'components/dashboard/quick_actions.html.twig' with {
+            title: 'Быстрые действия',
+            subtitle: 'Управление фондом «' ~ charity.name ~ '»',
+            actions: [
+                { label: 'Новый проект', route: 'app_manager_project_new', icon: '◫' },
+                { label: 'Проекты', route: 'app_manager_projects', icon: '📁' },
+                { label: 'Волонтёры', route: 'app_manager_volunteers', icon: '👥' },
+                { label: 'Мероприятия', route: 'app_manager_events', icon: '◉' },
+            ],
+        } %}
+
+        {% set project_rows = [] %}
+        {% for row in d.projectsTable %}
+            {% set project_rows = project_rows|merge([{ name: row.name, value: row.percent ~ '%' }]) %}
+        {% endfor %}
+
+        {% include 'components/dashboard/widgets.html.twig' with {
+            chartData: d.chartData,
+            sparkline: d.sparkline,
+            breakdown: d.projectStatus,
+            breakdown_title: 'Проекты по статусу',
+            table_rows: project_rows,
+            table_title: 'Прогресс проектов',
+            highlight_value: d.stats.monthlyDonations|number_format(0, '.', ' ') ~ ' BYN',
+            highlight_label: 'Пожертвования за текущий месяц',
+            avgCompletion: d.avgCompletion,
+        } %}
+    {% endif %}
+{% endblock %}

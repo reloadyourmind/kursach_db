@@ -1,0 +1,20 @@
+{% extends 'layouts/dashboard.html.twig' %}
+
+{% set volunteer_route = app.request.attributes.get('_route') %}
+
+{% block dashboard_sidebar %}
+    {% include 'components/dashboard/sidebar.html.twig' with {
+        dashboard_home_route: 'app_volunteer_dashboard',
+        menu_items: [
+            { label: 'Кабинет', route: 'app_volunteer_dashboard', icon: '▦', active: volunteer_route == 'app_volunteer_dashboard' },
+            { label: 'Проекты', route: 'app_projects', icon: '◫', active: false },
+            { label: 'Фонды', route: 'app_charities', icon: '♥', active: false },
+        ],
+    } %}
+{% endblock %}
+
+{% block dashboard_content %}
+    <div class="dashboard-overview app-page">
+        {% block volunteer_page %}{% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'layouts/dashboard.html.twig' %}
+
+{% set manager_route = app.request.attributes.get('_route') %}
+
+{% block dashboard_sidebar %}
+    {% include 'components/dashboard/sidebar.html.twig' with {
+        dashboard_home_route: 'app_manager_dashboard',
+        cta_label: 'Новый проект',
+        cta_route: 'app_manager_project_new',
+        menu_items: [
+            { label: 'Обзор', route: 'app_manager_dashboard', icon: '▦', active: manager_route == 'app_manager_dashboard' },
+            { label: 'Проекты', route: 'app_manager_projects', icon: '◫', active: manager_route starts with 'app_manager_project' },
+            { label: 'Волонтёры', route: 'app_manager_volunteers', icon: '👥', active: manager_route starts with 'app_manager_volunteer' },
+            { label: 'Мероприятия', route: 'app_manager_events', icon: '◉', active: manager_route starts with 'app_manager_event' },
+            { label: 'Фонды', route: 'app_charities', icon: '♥', active: false },
+        ],
+    } %}
+{% endblock %}
+
+{% block dashboard_content %}
+    <div class="dashboard-overview app-page">
+        {% block manager_page %}{% endblock %}
+    </div>
+{% endblock %}

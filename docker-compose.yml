@@ -1,0 +1,84 @@
+services:
+  database:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: charity_db
+      MYSQL_USER: charity_user
+      MYSQL_PASSWORD: secret
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - charity_net
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  php:
+    build:
+      context: ./infrastructure/php
+    volumes:
+      - ./:/var/www/html
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      DATABASE_URL: "mysql://charity_user:secret@database:3306/charity_db?serverVersion=10.11&charset=utf8mb4"
+      DEFAULT_URI: https://charity.of.by
+    networks:
+      - charity_net
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "${APP_HTTP_PORT:-8090}:80"
+    volumes:
+      - ./:/var/www/html
+      - ./infrastructure/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - charity_net
+      - traefik_public
+    depends_on:
+      - php
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik_public
+      - traefik.http.routers.charity-app.rule=Host(`charity.of.by`)
+      - traefik.http.routers.charity-app.entrypoints=websecure
+      - traefik.http.routers.charity-app.tls=true
+      - traefik.http.routers.charity-app.service=charity-app
+      - traefik.http.services.charity-app.loadbalancer.server.port=80
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:latest
+    networks:
+      - charity_net
+      - traefik_public
+    depends_on:
+      database:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik_public
+      - traefik.http.routers.charity-db.rule=Host(`db.charity.of.by`)
+      - traefik.http.routers.charity-db.entrypoints=websecure
+      - traefik.http.routers.charity-db.tls=true
+      - traefik.http.routers.charity-db.service=charity-db
+      - traefik.http.services.charity-db.loadbalancer.server.port=8080
+    restart: unless-stopped
+
+networks:
+  charity_net:
+    driver: bridge
+  traefik_public:
+    external: true
+    name: ${TRAEFIK_NETWORK:-tap_common}
+
+volumes:
+  db_data:

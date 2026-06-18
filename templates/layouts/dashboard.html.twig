@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block main_class %} dashboard-main-shell{% endblock %}
+{% block page_wrapper_class %}dashboard-root{% endblock %}
+
+{% block body %}
+<div class="dashboard-app">
+    {% block dashboard_sidebar %}{% endblock %}
+    <div class="dashboard-main">
+        {% include 'components/dashboard/header.html.twig' %}
+        <div class="dashboard-content">
+            <div class="app-content-width">
+                {% block dashboard_content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+    {% block dashboard_scripts %}{% endblock %}
+{% endblock %}

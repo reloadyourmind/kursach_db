@@ -1,0 +1,32 @@
+{% extends 'layouts/public.html.twig' %}
+
+{% block title %}Фонды — Charity System{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    {% include 'components/admin/page_header.html.twig' with {
+        title: 'Благотворительные фонды',
+        subtitle: 'Каталог проверенных организаций',
+    } %}
+
+    <section class="app-section">
+        {{ form_start(filterForm, {attr: {class: 'admin-form-row'}}) }}
+            <div class="admin-form-item">{{ form_label(filterForm.category) }}{{ form_widget(filterForm.category) }}</div>
+            <div class="admin-form-item">{{ form_label(filterForm.search) }}{{ form_widget(filterForm.search) }}</div>
+            <button type="submit" class="ant-btn ant-btn-primary">Фильтровать</button>
+        {{ form_end(filterForm) }}
+    </section>
+
+    {% if charities is empty %}
+        <section class="app-section"><div class="ant-empty">Фонды не найдены.</div></section>
+    {% else %}
+        <div class="ant-row ant-row-stretch">
+            {% for charity in charities %}
+                <div class="ant-col ant-col-xs-24 ant-col-md-12 ant-col-lg-8">
+                    {% include 'components/charity_card.html.twig' with {charity: charity} %}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
