@@ -13,3 +13,12 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+###> local tls certs ###
+/infrastructure/traefik/certs/
+###< local tls certs ###
+
+###> uploaded media ###
+/public/uploads/*
+!/public/uploads/.gitkeep
+###< uploaded media ###

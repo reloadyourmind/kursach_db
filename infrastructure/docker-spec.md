@@ -162,12 +162,32 @@ volumes:
 | `https://charity.of.by` | Symfony-приложение |
 | `https://db.charity.of.by` | Adminer |
 
-### Локально (через Traefik на хосте)
+### Локально (встроенный Traefik, HTTPS через mkcert)
+Let's Encrypt локально неприменим: домен `charity.of.by` не резолвится публично
+(ACME HTTP-01/TLS-ALPN требует публичного DNS и портов 80/443). Для локального HTTPS
+используется локальный CA `mkcert`.
 ```bash
-# /etc/hosts: 127.0.0.1 charity.of.by db.charity.of.by
-docker compose up -d
-# Fallback: http://localhost:8090
+# 1. Домены в /etc/hosts:
+echo '127.0.0.1 charity.of.by db.charity.of.by' | sudo tee -a /etc/hosts
+
+# 2. Доверить локальный CA (нужен sudo) и выпустить сертификат:
+brew install mkcert
+sudo mkcert -install
+mkcert -cert-file infrastructure/traefik/certs/charity.of.by.pem \
+       -key-file infrastructure/traefik/certs/charity.of.by-key.pem \
+       charity.of.by db.charity.of.by localhost 127.0.0.1 ::1
+
+# 3. Поднять стек:
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
+# Веб-сайт:            https://charity.of.by   (HTTP -> HTTPS редирект)
+# Adminer:             https://db.charity.of.by
+# Traefik dashboard:   http://localhost:8080
+# Fallback (nginx):    http://localhost:8090
 ```
+
+> Docker Desktop (macOS/Windows): сокет демона — `$HOME/.docker/run/docker.sock`.
+> При необходимости переопределите путь: `DOCKER_SOCKET=/var/run/docker.sock` (Linux Docker Engine).
+> Требуется Traefik `v3.6.2+` (совместимость с Docker Engine 29 / API 1.52+).
 
 ### Production (Let's Encrypt)
 ```bash

@@ -1,0 +1,26 @@
+# Local Traefik config: HTTPS via mkcert local CA, dashboard on :8080.
+# Used with: docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
+
+api:
+  dashboard: true
+  insecure: true
+
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+  websecure:
+    address: ":443"
+
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false
+    network: charity_traefik
+  file:
+    filename: /etc/traefik/dynamic.local.yml
+    watch: true

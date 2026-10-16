@@ -1,0 +1,7 @@
+# Динамическая конфигурация Traefik (local): сертификат mkcert по умолчанию.
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /certs/charity.of.by.pem
+        keyFile: /certs/charity.of.by-key.pem

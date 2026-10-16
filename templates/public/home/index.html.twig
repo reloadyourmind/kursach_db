@@ -75,39 +75,7 @@
             <div class="ant-row ant-row-stretch">
                 {% for project in popularProjects %}
                     <div class="ant-col ant-col-xs-24 ant-col-md-8">
-                        <article class="ant-card ant-card-bordered ant-card-hoverable project-card">
-                            <div class="ant-card-body">
-                                <h3 class="ant-card-head-title" style="margin-bottom: 4px;">{{ project.name }}</h3>
-                                <p class="project-card-meta">
-                                    <span class="ant-tag ant-tag-blue">{{ project.charity.name }}</span>
-                                </p>
-
-                                <div class="ant-progress ant-progress-line" role="progressbar"
-                                     aria-valuenow="{{ project.completionPercent }}"
-                                     aria-valuemin="0" aria-valuemax="100"
-                                     aria-label="Прогресс сбора для {{ project.name }}">
-                                    <div class="ant-progress-outer">
-                                        <div class="ant-progress-inner" style="width: {{ project.completionPercent }}%;"></div>
-                                    </div>
-                                    <span class="ant-progress-text">{{ project.completionPercent }}%</span>
-                                </div>
-
-                                <p class="project-card-budget">
-                                    {{ project.currentBudget }} / {{ project.targetBudget }} BYN
-                                </p>
-
-                                <div class="project-card-actions no-print">
-                                    <a href="{{ path('app_project_show', {id: project.id}) }}" class="ant-btn ant-btn-default ant-btn-sm">
-                                        Подробнее
-                                    </a>
-                                    {% if project.status == 'active' %}
-                                        <a href="{{ path('app_donate', {projectId: project.id}) }}" class="ant-btn ant-btn-primary ant-btn-sm">
-                                            Пожертвовать
-                                        </a>
-                                    {% endif %}
-                                </div>
-                            </div>
-                        </article>
+                        {% include 'components/project_card.html.twig' with {project: project} %}
                     </div>
                 {% endfor %}
             </div>

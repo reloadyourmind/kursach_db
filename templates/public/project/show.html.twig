@@ -4,30 +4,65 @@
 
 {% block content %}
 <div class="home-page">
-    {% include 'components/admin/page_header.html.twig' with {
-        title: project.name,
-        subtitle: project.charity.name,
-        actions_html: isActive ? '<a href="' ~ path('app_donate', {projectId: project.id}) ~ '" class="ant-btn ant-btn-primary">Пожертвовать</a>' : '',
-    } %}
+    <div class="entity-hero ant-card">
+        <div class="entity-hero-media">
+            {% if project.imageName %}
+                <img src="{{ app.request.basePath }}/uploads/{{ project.imageName }}" alt="{{ project.name }}">
+            {% else %}
+                <div class="entity-card-media-placeholder" aria-hidden="true">
+                    <svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 3v8.5l4.2-4.2 2.6 2.6L16 11l4 4V8H5zm3.5 1.5A1.5 1.5 0 1 0 8.5 12a1.5 1.5 0 0 0 0-2.5z"/></svg>
+                </div>
+            {% endif %}
+        </div>
+        <div class="entity-hero-body">
+            <span class="entity-hero-eyebrow">
+                <a href="{{ path('app_charity_show', {id: project.charity.id}) }}">{{ project.charity.name }}</a>
+            </span>
+            <h1 class="entity-hero-title">{{ project.name }}</h1>
+            {% if not isActive %}
+                <span class="ant-tag">Сбор завершён</span>
+            {% else %}
+                <span class="ant-tag ant-tag-blue">Идёт сбор</span>
+            {% endif %}
+        </div>
+    </div>
 
     <section class="app-section">
-        {% if project.description %}<p>{{ project.description }}</p>{% endif %}
-
-        <h2 class="admin-section-title">Сбор средств</h2>
-        <div class="ant-progress ant-progress-line" role="progressbar" aria-valuenow="{{ completionPct }}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: 12px;">
-            <div class="ant-progress-outer"><div class="ant-progress-inner" style="width: {{ completionPct }}%;"></div></div>
-            <span class="ant-progress-text">{{ completionPct }}%</span>
+        <div class="entity-funding">
+            <div class="entity-funding-bar">
+                <div class="ant-progress ant-progress-line" role="progressbar" aria-valuenow="{{ completionPct }}" aria-valuemin="0" aria-valuemax="100">
+                    <div class="ant-progress-outer"><div class="ant-progress-inner" style="width: {{ completionPct }}%;"></div></div>
+                    <span class="ant-progress-text">{{ completionPct }}%</span>
+                </div>
+            </div>
+            <div class="entity-funding-stats">
+                <div class="entity-funding-stat">
+                    <span class="entity-funding-value">{{ project.currentBudget }}</span>
+                    <span class="entity-funding-label">собрано, BYN</span>
+                </div>
+                <div class="entity-funding-stat">
+                    <span class="entity-funding-value">{{ project.targetBudget }}</span>
+                    <span class="entity-funding-label">цель, BYN</span>
+                </div>
+                <div class="entity-funding-stat">
+                    <span class="entity-funding-value">{{ project.startDate|date('d.m.Y') }}{% if project.endDate %} — {{ project.endDate|date('d.m.Y') }}{% endif %}</span>
+                    <span class="entity-funding-label">период сбора</span>
+                </div>
+            </div>
+            <div class="entity-funding-actions no-print">
+                {% if isActive %}
+                    <a href="{{ path('app_donate', {projectId: project.id}) }}" class="ant-btn ant-btn-primary ant-btn-lg">Пожертвовать</a>
+                {% else %}
+                    <div class="ant-alert ant-alert-warning" style="margin-bottom: 0;">Проект не принимает пожертвования.</div>
+                {% endif %}
+            </div>
         </div>
-        <p><strong>{{ project.currentBudget }}</strong> из {{ project.targetBudget }} BYN</p>
-        <p class="project-card-budget">
-            {{ project.startDate|date('d.m.Y') }}{% if project.endDate %} — {{ project.endDate|date('d.m.Y') }}{% endif %}
-        </p>
+    </section>
 
-        {% if not isActive %}
-            <div class="ant-alert ant-alert-warning" style="margin-top: 16px;">Проект не принимает пожертвования.</div>
-        {% endif %}
-
-        <a href="{{ path('app_projects') }}" class="ant-btn ant-btn-default" style="margin-top: 16px;">← К каталогу проектов</a>
+    <section class="app-section">
+        <h2 class="admin-section-title">О проекте</h2>
+        {% if project.description %}<p>{{ project.description }}</p>{% else %}<p class="entity-hero-meta">Описание отсутствует.</p>{% endif %}
+        <a href="{{ path('app_projects') }}" class="ant-btn ant-btn-default" style="margin-top: 20px;">← К каталогу проектов</a>
     </section>
 </div>
 {% endblock %}

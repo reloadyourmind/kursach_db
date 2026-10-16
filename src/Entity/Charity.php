@@ -34,6 +34,9 @@ class Charity
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $contactInfo = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $imageName = null;
+
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(name: 'manager_user_id', referencedColumnName: 'id', onDelete: 'SET NULL')]
     private ?User $managerUser = null;
@@ -130,6 +133,18 @@ class Charity
     public function setContactInfo(?string $contactInfo): static
     {
         $this->contactInfo = $contactInfo;
+
+        return $this;
+    }
+
+    public function getImageName(): ?string
+    {
+        return $this->imageName;
+    }
+
+    public function setImageName(?string $imageName): static
+    {
+        $this->imageName = $imageName;
 
         return $this;
     }

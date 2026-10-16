@@ -1,13 +1,13 @@
-/* Dashboard layout — H-care inspired, charity purple accent */
+/* Dashboard layout — Apple-inspired: neutral surfaces, single blue accent */
 
 :root {
-    --dashboard-primary: #7c3aed;
-    --dashboard-primary-light: #ede9fe;
-    --dashboard-primary-dark: #6d28d9;
-    --dashboard-bg: #f4f7fe;
+    --dashboard-primary: #0071e3;
+    --dashboard-primary-light: #e8f2ff;
+    --dashboard-primary-dark: #0062c4;
+    --dashboard-bg: #f5f5f7;
     --dashboard-sider-width: 260px;
-    --dashboard-header-height: 72px;
-    --dashboard-card-shadow: 0 4px 20px rgba(124, 58, 237, 0.06);
+    --dashboard-header-height: 60px;
+    --dashboard-card-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
 }
 
 .dashboard-main-shell {
@@ -35,8 +35,10 @@
 .dashboard-sider {
     width: var(--dashboard-sider-width);
     min-height: 100vh;
-    background: #fff;
-    border-right: 1px solid var(--ant-color-border);
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-right: 1px solid var(--ant-color-border-soft);
     padding: 24px 20px;
     display: flex;
     flex-direction: column;
@@ -157,8 +159,10 @@
 
 .dashboard-header {
     height: var(--dashboard-header-height);
-    background: #fff;
-    border-bottom: 1px solid var(--ant-color-border);
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--ant-color-border-soft);
     padding: 0 32px;
     display: flex;
     align-items: center;
@@ -266,7 +270,7 @@
     background: #fff;
     border-radius: 16px;
     box-shadow: var(--dashboard-card-shadow);
-    border: 1px solid rgba(124, 58, 237, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.08);
     padding: 24px;
     margin-bottom: 24px;
 }
@@ -313,8 +317,8 @@
 }
 
 .dashboard-quick-action:hover {
-    border-color: rgba(124, 58, 237, 0.2);
-    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.1);
+    border-color: rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
     color: var(--dashboard-primary);
 }
@@ -348,7 +352,7 @@
 .dashboard-stat-widget {
     padding: 0 !important;
     border-radius: 16px !important;
-    border: 1px solid rgba(124, 58, 237, 0.08) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
     box-shadow: var(--dashboard-card-shadow) !important;
     flex: 1;
     background: #fff !important;
@@ -374,10 +378,10 @@
     font-size: 20px;
 }
 
-.dashboard-stat-icon--purple { background: #ede9fe; color: #7c3aed; }
-.dashboard-stat-icon--teal { background: #ccfbf1; color: #0d9488; }
-.dashboard-stat-icon--orange { background: #ffedd5; color: #ea580c; }
-.dashboard-stat-icon--blue { background: #dbeafe; color: #2563eb; }
+.dashboard-stat-icon--purple { background: #f3e6fd; color: #8944ab; }
+.dashboard-stat-icon--teal { background: #dff5e6; color: #248a3d; }
+.dashboard-stat-icon--orange { background: #fff0e0; color: #c93400; }
+.dashboard-stat-icon--blue { background: #e3f0ff; color: #0071e3; }
 
 .dashboard-stat-value {
     font-family: var(--charity-font-display);
@@ -401,7 +405,7 @@
 /* Widget cards */
 .dashboard-widget {
     border-radius: 16px !important;
-    border: 1px solid rgba(124, 58, 237, 0.08) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
     box-shadow: var(--dashboard-card-shadow) !important;
     height: 100%;
     background: #fff !important;
@@ -597,7 +601,7 @@
     background: #fff;
     border-radius: 16px;
     box-shadow: var(--dashboard-card-shadow);
-    border: 1px solid rgba(124, 58, 237, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.08);
     padding: 24px;
     margin-bottom: 24px;
 }
@@ -634,7 +638,7 @@
 }
 
 .admin-table tbody tr:hover {
-    background: rgba(124, 58, 237, 0.03);
+    background: rgba(0, 0, 0, 0.03);
 }
 
 .admin-table td.text-end,
@@ -826,7 +830,7 @@
     background: #fff;
     border-radius: 16px;
     box-shadow: var(--dashboard-card-shadow);
-    border: 1px solid rgba(124, 58, 237, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.08);
     padding: 32px;
 }
 

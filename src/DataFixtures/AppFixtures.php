@@ -37,10 +37,10 @@ class AppFixtures extends Fixture
         $charities = $this->createCharities($manager, $categories, $users);
         $donors = $this->createDonors($manager, $users);
         $projects = $this->createProjects($manager, $charities);
-        $this->createDonations($manager, $donors, $charities, $projects);
+        $donationBalances = $this->createDonations($manager, $donors, $charities, $projects);
         $volunteers = $this->createVolunteers($manager, $projects, $users['volunteer1'] ?? null);
         $beneficiaries = $this->createBeneficiaries($manager);
-        $this->createAssistance($manager, $charities, $projects, $beneficiaries);
+        $this->createAssistance($manager, $charities, $projects, $beneficiaries, $donationBalances);
         $this->createEvents($manager, $charities);
         $this->createAuditLogs($manager, $users);
 
@@ -260,11 +260,17 @@ class AppFixtures extends Fixture
     /** @param list<Donor> $donors
      * @param list<Charity> $charities
      * @param list<Project> $projects
+     * @return array<int, float> charitable balance per charity (spl_object_id => total completed donations)
      */
-    private function createDonations(ObjectManager $manager, array $donors, array $charities, array $projects): void
+    private function createDonations(ObjectManager $manager, array $donors, array $charities, array $projects): array
     {
         $purposes = ['Целевое пожертвование', 'Общая поддержка', 'Экстренный сбор', 'Корпоративный взнос'];
         $months = 12;
+
+        $balances = [];
+        foreach ($charities as $charity) {
+            $balances[spl_object_id($charity)] = 0.0;
+        }
 
         for ($i = 0; $i < 45; ++$i) {
             $donor = $donors[array_rand($donors)];
@@ -280,6 +286,8 @@ class AppFixtures extends Fixture
                 ->setPurpose($purposes[array_rand($purposes)])
                 ->setStatus(Donation::STATUS_COMPLETED);
             $manager->persist($donation);
+
+            $balances[spl_object_id($charity)] += (float) $amount;
 
             $charityProjects = array_values(array_filter(
                 $projects,
@@ -297,6 +305,8 @@ class AppFixtures extends Fixture
                 $donation->addProjectDonation($pd);
             }
         }
+
+        return $balances;
     }
 
     /** @param list<Project> $projects
@@ -379,18 +389,35 @@ class AppFixtures extends Fixture
     /** @param list<Charity> $charities
      * @param list<Project> $projects
      * @param list<Beneficiary> $beneficiaries
+     * @param array<int, float> $balances available funds per charity (spl_object_id => amount)
      */
-    private function createAssistance(ObjectManager $manager, array $charities, array $projects, array $beneficiaries): void
+    private function createAssistance(ObjectManager $manager, array $charities, array $projects, array $beneficiaries, array $balances): void
     {
         $types = [AssistanceProvided::TYPE_FINANCIAL, AssistanceProvided::TYPE_MATERIAL, AssistanceProvided::TYPE_SERVICE];
 
         for ($i = 0; $i < 18; ++$i) {
+            $charity = $charities[array_rand($charities)];
+            $type = $types[array_rand($types)];
+            $amount = random_int(100, 8000);
+            $key = spl_object_id($charity);
+
+            if ($type === AssistanceProvided::TYPE_FINANCIAL) {
+                $available = $balances[$key] ?? 0.0;
+
+                if ($available < 100.0) {
+                    $type = AssistanceProvided::TYPE_MATERIAL;
+                } else {
+                    $amount = random_int(100, (int) min(8000.0, floor($available)));
+                    $balances[$key] = $available - $amount;
+                }
+            }
+
             $assistance = (new AssistanceProvided())
-                ->setCharity($charities[array_rand($charities)])
+                ->setCharity($charity)
                 ->setBeneficiary($beneficiaries[array_rand($beneficiaries)])
                 ->setProject($projects[array_rand($projects)])
-                ->setAssistanceType($types[array_rand($types)])
-                ->setAmountValue((string) random_int(100, 8000))
+                ->setAssistanceType($type)
+                ->setAmountValue((string) $amount)
                 ->setDateProvided(new \DateTimeImmutable(sprintf('-%d days', random_int(1, 365))));
             $manager->persist($assistance);
         }

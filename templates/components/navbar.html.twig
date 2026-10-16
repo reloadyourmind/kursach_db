@@ -21,9 +21,7 @@
                 {% endif %}
                 <li class="ant-menu-item-divider" aria-hidden="true"></li>
                 {% if app.user %}
-                    <li class="ant-menu-item">
-                        <a href="{{ path('app_dashboard') }}">{{ app.user.userIdentifier }}</a>
-                    </li>
+                    <li class="ant-menu-item"><a href="{{ path('app_dashboard') }}">Личный кабинет</a></li>
                     <li class="ant-menu-item"><a href="{{ path('app_logout') }}">Выход</a></li>
                 {% else %}
                     <li class="ant-menu-item"><a href="{{ path('app_login') }}">Вход</a></li>

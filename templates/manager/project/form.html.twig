@@ -6,6 +6,12 @@
     {% include 'components/admin/page_header.html.twig' with { title: title } %}
 
     <section class="app-section" style="max-width: 640px;">
+        {% if form.vars.data.imageName %}
+            <div class="entity-form-media">
+                <img src="{{ app.request.basePath }}/uploads/{{ form.vars.data.imageName }}" alt="">
+            </div>
+        {% endif %}
+
         {{ form_start(form) }}
             {{ form_widget(form) }}
             <div class="admin-page-actions" style="margin-top: 20px;">

@@ -7,9 +7,11 @@ namespace App\Controller\Manager;
 use App\Entity\Project;
 use App\Entity\User;
 use App\Form\ProjectFormType;
+use App\Service\FileUploader;
 use App\Service\ManagerCharityService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -35,6 +37,7 @@ class ProjectController extends AbstractController
         Request $request,
         ManagerCharityService $managerCharityService,
         EntityManagerInterface $entityManager,
+        FileUploader $fileUploader,
     ): Response {
         $charity = $managerCharityService->requireManagedCharity($this->getUser());
         $project = (new Project())->setCharity($charity);
@@ -43,6 +46,8 @@ class ProjectController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $this->handleImageUpload($form->get('image')->getData(), $project, $fileUploader);
+
             $entityManager->persist($project);
             $entityManager->flush();
             $this->addFlash('success', 'Проект создан.');
@@ -62,6 +67,7 @@ class ProjectController extends AbstractController
         Request $request,
         ManagerCharityService $managerCharityService,
         EntityManagerInterface $entityManager,
+        FileUploader $fileUploader,
     ): Response {
         $charity = $managerCharityService->requireManagedCharity($this->getUser());
         if ($project->getCharity()?->getId() !== $charity->getId()) {
@@ -72,6 +78,8 @@ class ProjectController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $this->handleImageUpload($form->get('image')->getData(), $project, $fileUploader);
+
             $entityManager->flush();
             $this->addFlash('success', 'Проект обновлён.');
 
@@ -90,6 +98,7 @@ class ProjectController extends AbstractController
         Request $request,
         ManagerCharityService $managerCharityService,
         EntityManagerInterface $entityManager,
+        FileUploader $fileUploader,
     ): Response {
         $charity = $managerCharityService->requireManagedCharity($this->getUser());
         if ($project->getCharity()?->getId() !== $charity->getId()) {
@@ -97,11 +106,22 @@ class ProjectController extends AbstractController
         }
 
         if ($this->isCsrfTokenValid('delete-project'.$project->getId(), (string) $request->request->get('_token'))) {
+            $fileUploader->remove($project->getImageName());
             $entityManager->remove($project);
             $entityManager->flush();
             $this->addFlash('success', 'Проект удалён.');
         }
 
         return $this->redirectToRoute('app_manager_projects');
+    }
+
+    private function handleImageUpload(mixed $image, Project $project, FileUploader $fileUploader): void
+    {
+        if (!$image instanceof UploadedFile) {
+            return;
+        }
+
+        $fileUploader->remove($project->getImageName());
+        $project->setImageName($fileUploader->upload($image, 'projects'));
     }
 }

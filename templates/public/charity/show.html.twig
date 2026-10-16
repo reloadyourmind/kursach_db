@@ -4,20 +4,36 @@
 
 {% block content %}
 <div class="home-page">
-    {% include 'components/admin/page_header.html.twig' with {
-        title: charity.name,
-        subtitle: 'Рег. номер: ' ~ charity.regNumber,
-    } %}
+    <div class="entity-hero ant-card">
+        <div class="entity-hero-media">
+            {% if charity.imageName %}
+                <img src="{{ app.request.basePath }}/uploads/{{ charity.imageName }}" alt="{{ charity.name }}">
+            {% else %}
+                <div class="entity-card-media-placeholder" aria-hidden="true">
+                    <svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+            {% endif %}
+        </div>
+        <div class="entity-hero-body">
+            <span class="entity-hero-eyebrow">Благотворительный фонд</span>
+            <h1 class="entity-hero-title">{{ charity.name }}</h1>
+            <p class="entity-hero-meta">Рег. номер: {{ charity.regNumber }}</p>
+            {% if charity.categories is not empty %}
+                <div class="entity-card-tags">
+                    {% for category in charity.categories %}
+                        <span class="ant-tag ant-tag-blue">{{ category.name }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
 
     <section class="app-section">
-        {% if charity.description %}<p>{{ charity.description }}</p>{% endif %}
-        {% if charity.contactInfo %}<p>{{ charity.contactInfo }}</p>{% endif %}
-        {% if charity.categories is not empty %}
-            <div style="margin-top: 12px;">
-                {% for category in charity.categories %}
-                    <span class="ant-tag ant-tag-blue">{{ category.name }}</span>
-                {% endfor %}
-            </div>
+        <h2 class="admin-section-title">О фонде</h2>
+        {% if charity.description %}<p>{{ charity.description }}</p>{% else %}<p class="entity-hero-meta">Описание отсутствует.</p>{% endif %}
+        {% if charity.contactInfo %}
+            <h2 class="admin-section-title" style="margin-top: 20px;">Контакты</h2>
+            <p>{{ charity.contactInfo }}</p>
         {% endif %}
     </section>
 
@@ -26,22 +42,15 @@
         {% if charity.projects is empty %}
             <div class="ant-empty">Проекты пока не добавлены.</div>
         {% else %}
-            <div class="admin-table-wrap">
-                <table class="admin-table">
-                    <thead><tr><th>Проект</th><th>Статус</th><th class="text-end">Бюджет</th></tr></thead>
-                    <tbody>
-                        {% for project in charity.projects %}
-                            <tr>
-                                <td><a href="{{ path('app_project_show', {id: project.id}) }}">{{ project.name }}</a></td>
-                                <td><span class="ant-tag">{{ project.status }}</span></td>
-                                <td class="text-end">{{ project.currentBudget }} / {{ project.targetBudget }} BYN</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+            <div class="ant-row ant-row-stretch">
+                {% for project in charity.projects %}
+                    <div class="ant-col ant-col-xs-24 ant-col-md-12 ant-col-lg-8">
+                        {% include 'components/project_card.html.twig' with {project: project} %}
+                    </div>
+                {% endfor %}
             </div>
         {% endif %}
-        <a href="{{ path('app_charities') }}" class="ant-btn ant-btn-default" style="margin-top: 16px;">← К каталогу фондов</a>
+        <a href="{{ path('app_charities') }}" class="ant-btn ant-btn-default" style="margin-top: 20px;">← К каталогу фондов</a>
     </section>
 </div>
 {% endblock %}

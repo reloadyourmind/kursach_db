@@ -1,25 +1,43 @@
-/* Ant Design 5 tokens + component styles for Twig MPA (charity project) */
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:wght@400;500;600&display=swap');
+/* Apple-inspired design system for Twig MPA (charity project).
+   Keeps the Ant Design class vocabulary (ant-*) used across templates,
+   but renders it with Apple's visual language: system SF typography,
+   neutral surfaces, a single blue accent, pill buttons and soft depth. */
 
 :root {
-    --ant-color-primary: #2563eb;
-    --ant-color-primary-hover: #1d4ed8;
-    --ant-color-success: #16a34a;
-    --ant-color-warning: #d97706;
-    --ant-color-error: #dc2626;
-    --ant-color-text: rgba(0, 0, 0, 0.88);
-    --ant-color-text-secondary: rgba(0, 0, 0, 0.65);
-    --ant-color-text-tertiary: rgba(0, 0, 0, 0.45);
-    --ant-color-border: #d9d9d9;
-    --ant-color-bg-layout: #f5f5f5;
+    /* Accent (Apple system blue) */
+    --ant-color-primary: #0071e3;
+    --ant-color-primary-hover: #0077ed;
+    --ant-color-primary-active: #006edb;
+    --ant-color-primary-soft: #e8f2ff;
+
+    /* Status (Apple system colors, text-safe variants) */
+    --ant-color-success: #248a3d;
+    --ant-color-warning: #b25000;
+    --ant-color-error: #e30000;
+
+    /* Text */
+    --ant-color-text: #1d1d1f;
+    --ant-color-text-secondary: #6e6e73;
+    --ant-color-text-tertiary: #86868b;
+
+    /* Surfaces & separators */
+    --ant-color-border: #d2d2d7;
+    --ant-color-border-soft: #e8e8ed;
+    --ant-color-bg-layout: #f5f5f7;
     --ant-color-bg-container: #ffffff;
-    --ant-border-radius: 6px;
-    --ant-border-radius-lg: 8px;
-    --ant-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
-    --ant-box-shadow-secondary: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
-    --charity-font-display: 'DM Sans', system-ui, sans-serif;
-    --charity-font-body: 'Inter', system-ui, sans-serif;
+
+    /* Shapes */
+    --ant-border-radius: 12px;
+    --ant-border-radius-lg: 18px;
+    --ant-radius-pill: 980px;
+
+    /* Depth */
+    --ant-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+    --ant-box-shadow-secondary: 0 4px 12px rgba(0, 0, 0, 0.06), 0 18px 40px rgba(0, 0, 0, 0.1);
+
+    /* Typography */
+    --charity-font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --charity-font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --app-content-max-width: 1280px;
 }
 
@@ -31,14 +49,18 @@
     background: var(--ant-color-bg-layout);
     font-family: var(--charity-font-body);
     color: var(--ant-color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .ant-layout-header {
-    background: var(--ant-color-bg-container);
-    border-bottom: 1px solid var(--ant-color-border);
+    background: rgba(251, 251, 253, 0.78);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     padding: 0 24px;
-    height: 64px;
-    line-height: 64px;
+    height: 56px;
+    line-height: 56px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -56,23 +78,24 @@
 .ant-layout-content:has(.auth-page),
 .ant-layout-content.dashboard-main-shell {
     padding: 0;
-    background: var(--dashboard-bg, #f4f7fe);
+    background: var(--dashboard-bg, #f5f5f7);
 }
 
 .ant-layout-footer {
     background: var(--ant-color-bg-container);
-    border-top: 1px solid var(--ant-color-border);
-    padding: 24px 50px;
+    border-top: 1px solid var(--ant-color-border-soft);
+    padding: 32px 50px;
     text-align: center;
     color: var(--ant-color-text-secondary);
-    font-size: 14px;
+    font-size: 12px;
+    letter-spacing: -0.01em;
 }
 
 .ant-layout-content-inner {
     max-width: var(--app-content-max-width);
     margin: 0 auto;
     width: 100%;
-    padding: 28px 32px 40px;
+    padding: 40px 32px 56px;
     box-sizing: border-box;
 }
 
@@ -123,24 +146,27 @@
 /* Typography */
 .ant-typography-display {
     font-family: var(--charity-font-display);
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-size: clamp(2.25rem, 5.5vw, 3.5rem);
     font-weight: 700;
-    line-height: 1.2;
-    margin: 0 0 16px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin: 0 0 20px;
     color: var(--ant-color-text);
 }
 
 .ant-typography-lead {
-    font-size: 1.125rem;
-    line-height: 1.6;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
     color: var(--ant-color-text-secondary);
-    margin: 0 0 24px;
+    margin: 0 0 28px;
 }
 
 .ant-typography-h2 {
     font-family: var(--charity-font-display);
-    font-size: 1.375rem;
+    font-size: 1.5rem;
     font-weight: 600;
+    letter-spacing: -0.02em;
     margin: 0 0 16px;
 }
 
@@ -148,23 +174,24 @@
 .ant-card {
     background: var(--ant-color-bg-container);
     border-radius: var(--ant-border-radius-lg);
-    border: 1px solid var(--ant-color-border);
+    border: 1px solid var(--ant-color-border-soft);
     box-shadow: var(--ant-box-shadow);
 }
 
 .ant-card-bordered {
-    border: 1px solid var(--ant-color-border);
+    border: 1px solid var(--ant-color-border-soft);
 }
 
 .ant-card-head {
-    padding: 16px 24px 0;
+    padding: 20px 24px 0;
     border-bottom: none;
 }
 
 .ant-card-head-title {
     font-family: var(--charity-font-display);
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
 .ant-card-body {
@@ -172,12 +199,12 @@
 }
 
 .ant-card-hoverable {
-    transition: box-shadow 0.2s, transform 0.2s;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .ant-card-hoverable:hover {
     box-shadow: var(--ant-box-shadow-secondary);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
 /* Button */
@@ -188,17 +215,23 @@
     gap: 8px;
     font-family: inherit;
     font-size: 14px;
-    line-height: 1.571;
-    height: 32px;
-    padding: 4px 15px;
-    border-radius: var(--ant-border-radius);
-    border: 1px solid var(--ant-color-border);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    height: 36px;
+    padding: 0 20px;
+    border-radius: var(--ant-radius-pill);
+    border: 1px solid var(--ant-color-border-soft);
     background: var(--ant-color-bg-container);
     color: var(--ant-color-text);
     cursor: pointer;
     text-decoration: none;
-    transition: all 0.2s;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
     white-space: nowrap;
+}
+
+.ant-btn:active {
+    transform: scale(0.97);
 }
 
 .ant-btn:focus-visible {
@@ -207,14 +240,15 @@
 }
 
 .ant-btn-lg {
-    height: 40px;
-    padding: 6px 20px;
-    font-size: 16px;
+    height: 46px;
+    padding: 0 28px;
+    font-size: 17px;
+    font-weight: 500;
 }
 
 .ant-btn-sm {
-    height: 24px;
-    padding: 0 7px;
+    height: 28px;
+    padding: 0 14px;
     font-size: 12px;
 }
 
@@ -230,15 +264,21 @@
     color: #fff;
 }
 
+.ant-btn-primary:active {
+    background: var(--ant-color-primary-active);
+    border-color: var(--ant-color-primary-active);
+}
+
 .ant-btn-default {
-    background: var(--ant-color-bg-container);
-    border-color: var(--ant-color-border);
+    background: var(--ant-color-bg-layout);
+    border-color: transparent;
     color: var(--ant-color-text);
 }
 
 .ant-btn-default:hover {
-    color: var(--ant-color-primary);
-    border-color: var(--ant-color-primary);
+    background: #ebebf0;
+    border-color: transparent;
+    color: var(--ant-color-text);
 }
 
 /* Statistic */
@@ -254,10 +294,11 @@
 
 .ant-statistic-content {
     font-family: var(--charity-font-display);
-    font-size: 24px;
+    font-size: 30px;
     font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--ant-color-text);
-    line-height: 1.2;
+    line-height: 1.1;
 }
 
 .ant-statistic-content-suffix {
@@ -281,7 +322,7 @@
 .ant-progress-outer {
     flex: 1;
     background: rgba(0, 0, 0, 0.06);
-    border-radius: 100px;
+    border-radius: var(--ant-radius-pill);
     height: 8px;
     overflow: hidden;
 }
@@ -289,8 +330,8 @@
 .ant-progress-inner {
     height: 100%;
     background: var(--ant-color-primary);
-    border-radius: 100px;
-    transition: width 0.6s ease;
+    border-radius: var(--ant-radius-pill);
+    transition: width 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .ant-progress-text {
@@ -302,19 +343,19 @@
 /* Tag */
 .ant-tag {
     display: inline-block;
-    padding: 0 7px;
+    padding: 0 9px;
     font-size: 12px;
     line-height: 20px;
-    border-radius: 4px;
-    border: 1px solid var(--ant-color-border);
-    background: rgba(0, 0, 0, 0.02);
+    border-radius: var(--ant-radius-pill);
+    border: 1px solid var(--ant-color-border-soft);
+    background: var(--ant-color-bg-layout);
     color: var(--ant-color-text-secondary);
 }
 
 .ant-tag-blue {
     color: var(--ant-color-primary);
-    background: #eff6ff;
-    border-color: #bfdbfe;
+    background: var(--ant-color-primary-soft);
+    border-color: transparent;
 }
 
 /* Menu / Header nav */
@@ -332,13 +373,16 @@
 
 .ant-menu-item {
     padding: 0 12px;
-    line-height: 64px;
+    line-height: 56px;
 }
 
 .ant-menu-item a {
     color: var(--ant-color-text);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    transition: color 0.2s ease;
 }
 
 .ant-menu-item a:hover {
@@ -354,9 +398,10 @@
 
 .ant-header-brand {
     font-family: var(--charity-font-display);
-    font-weight: 700;
+    font-weight: 600;
     font-size: 18px;
-    color: var(--ant-color-primary);
+    letter-spacing: -0.02em;
+    color: var(--ant-color-text);
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -364,8 +409,12 @@
     white-space: nowrap;
 }
 
+.ant-header-brand svg {
+    color: var(--ant-color-primary);
+}
+
 .ant-header-brand:hover {
-    color: var(--ant-color-primary-hover);
+    color: var(--ant-color-text);
 }
 
 .ant-header-nav {
@@ -387,32 +436,36 @@
 
 /* Alert */
 .ant-alert {
-    padding: 12px 16px;
+    padding: 14px 18px;
     border-radius: var(--ant-border-radius);
     margin-bottom: 16px;
     font-size: 14px;
+    letter-spacing: -0.01em;
     border: 1px solid;
 }
 
 .ant-alert-success {
-    background: #f6ffed;
-    border-color: #b7eb8f;
+    background: #eefbf1;
+    border-color: #c3eccb;
     color: var(--ant-color-text);
 }
 
 .ant-alert-info {
-    background: #e6f4ff;
-    border-color: #91caff;
+    background: #eef5ff;
+    border-color: #c7dcff;
+    color: var(--ant-color-text);
 }
 
 .ant-alert-warning {
-    background: #fffbe6;
-    border-color: #ffe58f;
+    background: #fff8ec;
+    border-color: #ffe0b3;
+    color: var(--ant-color-text);
 }
 
 .ant-alert-error {
-    background: #fff2f0;
-    border-color: #ffccc7;
+    background: #fff0ef;
+    border-color: #ffd0cc;
+    color: var(--ant-color-text);
 }
 
 /* Empty */
@@ -424,15 +477,15 @@
 
 /* Home page */
 .home-page .home-hero {
-    margin-bottom: 48px;
-}
-
-.home-page .home-cta {
     margin-bottom: 56px;
 }
 
+.home-page .home-cta {
+    margin-bottom: 64px;
+}
+
 .home-page .home-cta-lead {
-    font-size: 16px;
+    font-size: 17px;
     color: var(--ant-color-text-secondary);
     margin: 0 0 28px;
     max-width: 640px;
@@ -455,7 +508,7 @@
 }
 
 .home-page .home-cta-card--volunteer {
-    border-top: 4px solid #0d9488;
+    border-top: 4px solid #34c759;
 }
 
 .home-page .home-cta-card--donor {
@@ -474,17 +527,18 @@
 }
 
 .home-page .home-cta-card--volunteer .home-cta-icon {
-    background: #ccfbf1;
+    background: #e4f8ea;
 }
 
 .home-page .home-cta-card--donor .home-cta-icon {
-    background: #eff6ff;
+    background: var(--ant-color-primary-soft);
 }
 
 .home-page .home-cta-title {
     font-family: var(--charity-font-display);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
+    letter-spacing: -0.02em;
     margin: 0 0 12px;
 }
 
@@ -492,7 +546,7 @@
     font-size: 15px;
     color: var(--ant-color-text-secondary);
     margin: 0 0 16px;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 .home-page .home-cta-list {
@@ -524,13 +578,13 @@
 }
 
 .home-page .home-cta-card--volunteer .home-cta-btn {
-    background: #0d9488;
-    border-color: #0d9488;
+    background: #248a3d;
+    border-color: #248a3d;
 }
 
 .home-page .home-cta-card--volunteer .home-cta-btn:hover {
-    background: #0f766e;
-    border-color: #0f766e;
+    background: #1c6f31;
+    border-color: #1c6f31;
     color: #fff;
 }
 
@@ -599,7 +653,7 @@
 @media (max-width: 767px) {
     .ant-layout-header {
         height: auto;
-        min-height: 64px;
+        min-height: 56px;
         padding: 12px 16px;
     }
 
